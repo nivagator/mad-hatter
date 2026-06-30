@@ -1,0 +1,51 @@
+<section class="pack-grid">
+  <h2>Available NAM packs</h2>
+  <div class="grid">
+    {{ range site.Data.nam_models }}
+    <article class="card">
+      {{ if .image }}
+      <div class="card-image">
+        <img src="{{ .image }}" alt="{{ with .imageAlt }}{{ . }}{{ else }}{{ .name }} pack image{{ end }}" loading="lazy" />
+      </div>
+        {{ if .amp_short }}
+        <small class="image-caption">{{ .amp_short }}</small>
+        {{ end }}
+      {{ end }}
+
+      <h3>{{ .name }}</h3>
+      <p>{{ .description }}</p>
+
+      <ul>
+        {{ if .amp_group }}
+        <li><strong>Source amp:</strong> {{ .amp_group }}</li>
+        {{ end }}
+        {{ if .models_count }}
+        <li><strong>Models:</strong> {{ .models_count }}</li>
+        {{ end }}
+        {{ if .irs_count }}
+        <li><strong>IRs:</strong> {{ .irs_count }}</li>
+        {{ end }}
+        {{ if .formats }}
+        <li><strong>Formats:</strong> {{ delimit .formats ", " }}</li>
+        {{ end }}
+        {{ if .sample_rate }}
+        <li><strong>Sample rate:</strong> {{ .sample_rate }}</li>
+        {{ end }}
+        {{ if .ideal_use }}
+        <li><strong>Ideal for:</strong> {{ .ideal_use }}</li>
+        {{ end }}
+      </ul>
+
+      {{ if eq .status "coming-soon" }}
+      <a class="btn btn-secondary" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer">
+        Coming soon
+      </a>
+      {{ else }}
+      <a class="btn btn-secondary" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer">
+        View on Shopify
+      </a>
+      {{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>

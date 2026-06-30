@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Mad Hatter Theme</title>
+		<link>http://localhost:1313/</link>
+		<description>Recent content on Mad Hatter Theme</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Nam Models</title>
+				<link>http://localhost:1313/nam-models/</link>
+				<pubDate>Mon, 29 Jun 2026 21:27:29 -0500</pubDate>
+				<guid>http://localhost:1313/nam-models/</guid>
+				<description>&lt;p&gt;Here we go.&lt;/p&gt;&#xA;&lt;section class=&#34;pack-grid&#34;&gt;&#xA;  &lt;h2&gt;Available NAM packs&lt;/h2&gt;&#xA;  &lt;div class=&#34;grid&#34;&gt;&#xA;    &#xA;    &lt;article class=&#34;card&#34;&gt;&#xA;      &#xA;      &lt;div class=&#34;card-image&#34;&gt;&#xA;        &lt;img src=&#34;http://localhost:1313/img/packs/lab-clean-vol-1.jpg&#34; alt=&#34;Lab Clean Vol. 1 pack artwork&#34; loading=&#34;lazy&#34; /&gt;&#xA;      &lt;/div&gt;&#xA;        &#xA;      &#xA;&#xA;      &lt;h3&gt;Lab Clean Vol. 1&lt;/h3&gt;&#xA;      &lt;p&gt;Clean and edge-of-breakup NAM models from a classic American combo, plus matching ambience IRs.&lt;/p&gt;&#xA;&#xA;      &lt;ul&gt;&#xA;        &#xA;        &lt;li&gt;&lt;strong&gt;Source amp:&lt;/strong&gt; Classic American clean combo&lt;/li&gt;&#xA;        &#xA;        &#xA;        &lt;li&gt;&lt;strong&gt;Models:&lt;/strong&gt; 6&lt;/li&gt;&#xA;        &#xA;        &#xA;        &lt;li&gt;&lt;strong&gt;IRs:&lt;/strong&gt; 4&lt;/li&gt;&#xA;        &#xA;        &#xA;        &lt;li&gt;&lt;strong&gt;Formats:&lt;/strong&gt; NAM, WAV IR&lt;/li&gt;&#xA;        &#xA;        &#xA;        &lt;li&gt;&lt;strong&gt;Sample rate:&lt;/strong&gt; 48 kHz&lt;/li&gt;&#xA;        &#xA;        &#xA;        &lt;li&gt;&lt;strong&gt;Ideal for:&lt;/strong&gt; Studio and live clean/edge-of-breakup tones.&lt;/li&gt;&#xA;        &#xA;      &lt;/ul&gt;&#xA;&#xA;      &#xA;      &lt;a class=&#34;btn btn-secondary&#34; href=&#34;https://your-shopify-store.com/products/lab-clean-vol-1&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&#xA;        View on Shopify&#xA;      &lt;/a&gt;&#xA;      &#xA;    &lt;/article&gt;&#xA;    &#xA;    &lt;article class=&#34;card&#34;&gt;&#xA;      &#xA;      &lt;div class=&#34;card-image&#34;&gt;&#xA;        &lt;img src=&#34;http://localhost:1313/img/packs/mad-gain-vol-1.jpg&#34; alt=&#34;Mad Gain Vol. 1 pack artwork&#34; loading=&#34;lazy&#34; /&gt;&#xA;      &lt;/div&gt;&#xA;        &#xA;      &#xA;&#xA;      &lt;h3&gt;Mad Gain Vol. 1&lt;/h3&gt;&#xA;      &lt;p&gt;High-gain NAM captures from a hot-rodded British head, with IRs tuned for tight rhythm and lead work.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Post 3</title>
+				<link>http://localhost:1313/posts/post-3/</link>
+				<pubDate>Wed, 15 Mar 2023 11:00:00 -0700</pubDate>
+				<guid>http://localhost:1313/posts/post-3/</guid>
+				<description>&lt;p&gt;Occaecat aliqua consequat laborum ut ex aute aliqua culpa quis irure esse magna dolore quis. Proident fugiat labore eu laboris officia Lorem enim. Ipsum occaecat cillum ut tempor id sint aliqua incididunt nisi incididunt reprehenderit. Voluptate ad minim sint est aute aliquip esse occaecat tempor officia qui sunt. Aute ex ipsum id ut in est velit est laborum incididunt. Aliqua qui id do esse sunt eiusmod id deserunt eu nostrud aute sit ipsum. Deserunt esse cillum Lorem non magna adipisicing mollit amet consequat.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Post 2</title>
+				<link>http://localhost:1313/posts/post-2/</link>
+				<pubDate>Wed, 15 Feb 2023 10:00:00 -0700</pubDate>
+				<guid>http://localhost:1313/posts/post-2/</guid>
+				<description>&lt;p&gt;Anim eiusmod irure incididunt sint cupidatat. Incididunt irure irure irure nisi ipsum do ut quis fugiat consectetur proident cupidatat incididunt cillum. Dolore voluptate occaecat qui mollit laborum ullamco et. Ipsum laboris officia anim laboris culpa eiusmod ex magna ex cupidatat anim ipsum aute. Mollit aliquip occaecat qui sunt velit ut cupidatat reprehenderit enim sunt laborum. Velit veniam in officia nulla adipisicing ut duis officia.&lt;/p&gt;&#xA;&lt;p&gt;Exercitation voluptate irure in irure tempor mollit Lorem nostrud ad officia. Velit id fugiat occaecat do tempor. Sit officia Lorem aliquip eu deserunt consectetur. Aute proident deserunt in nulla aliquip dolore ipsum Lorem ut cupidatat consectetur sit sint laborum. Esse cupidatat sit sint sunt tempor exercitation deserunt. Labore dolor duis laborum est do nisi ut veniam dolor et nostrud nostrud.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Post 1</title>
+				<link>http://localhost:1313/posts/post-1/</link>
+				<pubDate>Sun, 15 Jan 2023 09:00:00 -0700</pubDate>
+				<guid>http://localhost:1313/posts/post-1/</guid>
+				<description>&lt;p&gt;Tempor proident minim aliquip reprehenderit dolor et ad anim Lorem duis sint eiusmod. Labore ut ea duis dolor. Incididunt consectetur proident qui occaecat incididunt do nisi Lorem. Tempor do laborum elit laboris excepteur eiusmod do. Eiusmod nisi excepteur ut amet pariatur adipisicing Lorem.&lt;/p&gt;&#xA;&lt;p&gt;Occaecat nulla excepteur dolore excepteur duis eiusmod ullamco officia anim in voluptate ea occaecat officia. Cillum sint esse velit ea officia minim fugiat. Elit ea esse id aliquip pariatur cupidatat id duis minim incididunt ea ea. Anim ut duis sunt nisi. Culpa cillum sit voluptate voluptate eiusmod dolor. Enim nisi Lorem ipsum irure est excepteur voluptate eu in enim nisi. Nostrud ipsum Lorem anim sint labore consequat do.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

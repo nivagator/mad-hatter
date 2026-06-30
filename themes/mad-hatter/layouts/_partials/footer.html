@@ -1,0 +1,9 @@
+{{- $logoTitle := .Site.Params.logo.title | default .Site.Title -}}
+{{- $logoSubtitle := .Site.Params.logo.subtitle | default .Site.Params.subtitle -}}
+{{- $logoImage := .Site.Params.logo.image -}}
+
+<div class="container footer-inner">
+  <div>{{ with $logoTitle }}{{ . }}{{ end }} {{ with $logoSubtitle }}{{ . }}{{ end }} — {{ with .Site.Params.logo.tagline }}{{ . }}{{ end }}.</div>
+  <p>Copyright {{ now.Year }}. All rights reserved.</p>
+</div>
+

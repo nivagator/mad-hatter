@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    {{ partial "header.html" . }}
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    {{ partial "footer.html" . }}
+  </footer>
+  <script>
+    (function () {
+    const root = document.documentElement;
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+      const logos = document.querySelectorAll('[data-theme-logo]');
+      const badges = document.querySelectorAll('[data-theme-badge]');
+      const menuToggle = document.querySelector('[data-menu-toggle]');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+      
+      function updateLogos(theme) {
+      const logoSrc = theme === 'dark'
+      ? '/img/{{ .Site.Params.logo.mainlogo }}-dark.png'
+      : '/img/{{ .Site.Params.logo.mainlogo }}.png';
+      
+      logos.forEach((img) => {
+      img.src = logoSrc;
+      });
+      }
+      
+      function updateBadges(theme) {
+      const badgeSrc = theme === 'dark'
+      ? '/img/{{ .Site.Params.logo.badge }}-dark.png'
+      : '/img/{{ .Site.Params.logo.badge }}.png';
+      
+      badges.forEach((img) => {
+      img.src = badgeSrc;
+      });
+      }
+      
+      function updateToggles(theme) {
+      toggles.forEach((toggle) => {
+      toggle.setAttribute(
+      'aria-label',
+      theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+      );
+      toggle.textContent = theme === 'dark' ? '☀︎' : '◐';
+      });
+      }
+      
+      function closeMenu() {
+      if (!menuToggle || !mobileMenu) return;
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      mobileMenu.hidden = true;
+      }
+      
+      function openMenu() {
+      if (!menuToggle || !mobileMenu) return;
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+      mobileMenu.hidden = false;
+      }
+      
+      let userToggledTheme = false;
+      let theme = systemDark.matches ? 'dark' : 'light';
+      
+      root.setAttribute('data-theme', theme);
+      updateLogos(theme);
+      updateBadges(theme);
+      updateToggles(theme);
+      closeMenu();
+      
+      toggles.forEach((toggle) => {
+      toggle.addEventListener('click', function () {
+      userToggledTheme = true;
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      updateLogos(theme);
+      updateBadges(theme);
+      updateToggles(theme);
+      });
+      });
+      
+      systemDark.addEventListener('change', function (event) {
+      if (userToggledTheme) return;
+      theme = event.matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      updateLogos(theme);
+      updateBadges(theme);
+      updateToggles(theme);
+      });
+      
+      if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', function () {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+      closeMenu();
+      } else {
+      openMenu();
+      }
+      });
+      
+      mobileLinks.forEach((link) => {
+      link.addEventListener('click', closeMenu);
+      });
+      
+      document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+      closeMenu();
+      menuToggle.focus();
+      }
+      });
+      
+      window.addEventListener('resize', function () {
+      if (window.innerWidth > 980) {
+      closeMenu();
+      }
+      });
+      }
+    }());
+  </script>
+</body>
+</html>

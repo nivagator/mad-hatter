@@ -1,0 +1,71 @@
+<!-- LOGO -->
+{{- $logoTitle := .Site.Params.logo.title | default .Site.Title -}}
+{{- $logoSubtitle := .Site.Params.logo.subtitle | default .Site.Params.subtitle -}}
+{{- $logoImage := .Site.Params.logo.image -}}
+
+{{- if or $logoTitle $logoImage }}
+{{/* Defined when logo is mixed (image + text) */}}
+{{- $logoMix := and $logoImage $logoTitle -}}
+<div class="container header-inner">
+  <a class="brand" href="#top"
+    aria-label="{{ with $logoTitle }}{{ . }}{{ end }} {{ with $logoSubtitle }}{{ . }}{{ end }} home">
+    {{ with $logoImage -}}
+    <img src="img{{ . | relURL }}" data-theme-badge
+      alt="{{ with $logoTitle }}{{ . }}{{ end }} {{ with $logoSubtitle }}{{ . }}{{ end }} logo" width="52"
+      height="52" />
+    {{- end -}}
+    {{ with $logoTitle -}}
+    <div class="brand-text">
+      <strong>{{ . }}</strong>
+      {{ with $logoSubtitle }}<span>{{ . }}</span>{{ end }}
+    </div>
+    {{- end }}
+  </a>
+  {{- end }}
+
+  <!-- NAV -->
+
+  {{- if .Site.Menus.main }}
+
+  <nav class="nav nav-desktop" aria-label="Primary navigation">
+    {{- $currentNode := . }}
+    {{- range .Site.Menus.main }}
+    {{- if .Name }}
+    <a href="{{ .URL }}">
+      {{ .Pre }}
+      <span class="menu__text">{{ .Name }}</span>
+      {{ .Post }}
+    </a>
+    {{- end }}
+    {{- end }}
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">◐</button>
+  </nav>
+
+  <div class="mobile-controls">
+    <button class="theme-toggle mobile-theme-toggle" type="button" data-theme-toggle
+      aria-label="Switch to dark mode">◐</button>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"
+      data-menu-toggle>
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</div>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    {{- range .Site.Menus.main }}
+    {{- if .Name }}
+    <a href="{{ .URL }}">
+      {{ .Pre }}
+      <span class="menu__text">{{ .Name }}</span>
+      {{ .Post }}
+    </a>
+    {{- end }}
+    {{- end }}
+  </nav>
+</div>
+{{ else -}}
+<div class="divider"></div>
+{{- end }}

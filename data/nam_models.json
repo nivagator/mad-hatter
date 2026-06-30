@@ -1,0 +1,32 @@
+[
+  {
+    "id": "lab-clean-vol-1",
+    "name": "Lab Clean Vol. 1",
+    "amp_group": "Classic American clean combo",
+    "description": "Clean and edge-of-breakup NAM models from a classic American combo, plus matching ambience IRs.",
+    "models_count": 6,
+    "irs_count": 4,
+    "formats": ["NAM", "WAV IR"],
+    "sample_rate": "48 kHz",
+    "ideal_use": "Studio and live clean/edge-of-breakup tones.",
+    "shopify_url": "https://your-shopify-store.com/products/lab-clean-vol-1",
+    "status": "available",
+    "image": "/img/packs/lab-clean-vol-1.jpg",
+    "imageAlt": "Lab Clean Vol. 1 pack artwork"
+  },
+  {
+    "id": "mad-gain-vol-1",
+    "name": "Mad Gain Vol. 1",
+    "amp_group": "Hot-rodded British head",
+    "description": "High-gain NAM captures from a hot-rodded British head, with IRs tuned for tight rhythm and lead work.",
+    "models_count": 8,
+    "irs_count": 3,
+    "formats": ["NAM", "WAV IR"],
+    "sample_rate": "48 kHz",
+    "ideal_use": "Modern rock and metal rhythm/lead tones.",
+    "shopify_url": "https://your-shopify-store.com/products/mad-gain-vol-1",
+    "status": "coming-soon",
+    "image": "/img/packs/mad-gain-vol-1.jpg",
+    "imageAlt": "Mad Gain Vol. 1 pack artwork"
+  }
+]

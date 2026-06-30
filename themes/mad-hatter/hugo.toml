@@ -1,0 +1,42 @@
+baseURL = 'https://example.org/'
+locale = 'en-US'
+title = 'My New Hugo Project'
+
+[Params.logo]
+  title = "Mad Hatter"
+  subtitle = "Amp Lab"
+  image = "img/mad-hatter01-transparent.png"
+  badge = "mad-hatter-badge2-transparent"
+  mainlogo = "mad-hatter01-transparent"
+  tagline = "Analog tube amp service + digital tone"
+
+[menus]
+  [[menus.main]]
+    name = 'Digital'
+    url = '#digital'
+    weight = 10
+
+  [[menus.main]]
+    name = 'Analog'
+    url = '#analog'
+    weight = 15
+
+  [[menus.main]]
+    name = 'NAM Models'
+    url = '#nam'
+    weight = 20
+
+  [[menus.main]]
+    name = 'Contact'
+    url = '#contact'
+    weight = 30
+
+  [[menus.main]]
+    name = 'Merch'
+    url = '#merch'
+    weight = 40
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.146.0'

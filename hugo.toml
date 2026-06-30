@@ -1,0 +1,4 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Mad Hatter Theme'
+theme = "mad-hatter"

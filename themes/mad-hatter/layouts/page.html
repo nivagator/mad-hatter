@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section id="digital-store">
+  <div class="container">
+    <h1 class="section-title">{{ .Title }}</h1>
+
+    {{ .Content }}
+    {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+
+  </div>
+</section>
+{{ end }}
