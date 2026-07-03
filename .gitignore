@@ -1,0 +1,29 @@
+# Generated files by hugo
+/public/
+/resources/_gen/
+/assets/jsconfig.json
+hugo_stats.json
+
+# Executable may be added to repository
+hugo.exe
+hugo.darwin
+hugo.linux
+
+# Temporary lock file while building
+/.hugo_build.lock
+
+# vscode
+/.vscode/
+
+# other dev files
+xconfig.toml
+tabs.txt
+tabs.md
+
+# static files to not push to github
+static/img/*
+
+# gitless scratch files 
+/zgitless/
+
+themes/mainroad
