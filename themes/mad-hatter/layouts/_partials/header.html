@@ -7,7 +7,7 @@
 {{/* Defined when logo is mixed (image + text) */}}
 {{- $logoMix := and $logoImage $logoTitle -}}
 <div class="container header-inner">
-  <a class="brand" href="#top"
+  <a class="brand" href="/#top"
     aria-label="{{ with $logoTitle }}{{ . }}{{ end }} {{ with $logoSubtitle }}{{ . }}{{ end }} home">
     {{ with $logoImage -}}
     <img src="img{{ . | relURL }}" data-theme-badge

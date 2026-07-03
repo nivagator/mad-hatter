@@ -12,29 +12,34 @@ title = 'My New Hugo Project'
 
 [menus]
   [[menus.main]]
+    name = 'Shop'
+    url = 'https://shop.madhatteramplab.com'
+    weight = 5
+
+  [[menus.main]]
     name = 'Digital'
-    url = '#digital'
+    url = '/#digital'
     weight = 10
 
   [[menus.main]]
     name = 'Analog'
-    url = '#analog'
+    url = '/#analog'
     weight = 15
 
-  [[menus.main]]
-    name = 'NAM Models'
-    url = '#nam'
-    weight = 20
+  # [[menus.main]]
+  #   name = 'NAM Models'
+  #   url = '/nam-models'
+  #   weight = 20
 
   [[menus.main]]
     name = 'Contact'
-    url = '#contact'
+    url = '/#contact'
     weight = 30
 
-  [[menus.main]]
-    name = 'Merch'
-    url = '#merch'
-    weight = 40
+  # [[menus.main]]
+  #   name = 'Merch'
+  #   url = '#merch'
+  #   weight = 40
 
 [module]
   [module.hugoVersion]
