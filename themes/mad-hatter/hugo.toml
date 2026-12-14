@@ -1,6 +1,6 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://madhatteramplab.com/'
 locale = 'en-US'
-title = 'My New Hugo Project'
+title = 'Mad Hatter Amp Lab'
 
 [Params.logo]
   title = "Mad Hatter"
@@ -15,6 +15,16 @@ title = 'My New Hugo Project'
     name = 'Shop'
     url = 'https://shop.madhatteramplab.com'
     weight = 5
+
+  [[menus.main]]
+    name = 'TONE3000'
+    url = 'https://www.tone3000.com/madhatteramplab'
+    weight = 8
+
+  [[menus.main]]
+    name = 'YouTube'
+    url = 'https://www.youtube.com/@MadHatterAmpLab'
+    weight = 9
 
   [[menus.main]]
     name = 'Digital'

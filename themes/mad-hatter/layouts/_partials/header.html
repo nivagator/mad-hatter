@@ -10,7 +10,7 @@
   <a class="brand" href="/#top"
     aria-label="{{ with $logoTitle }}{{ . }}{{ end }} {{ with $logoSubtitle }}{{ . }}{{ end }} home">
     {{ with $logoImage -}}
-    <img src="img{{ . | relURL }}" data-theme-badge
+    <img src="/img/{{ $.Site.Params.logo.badge }}.png" data-theme-badge
       alt="{{ with $logoTitle }}{{ . }}{{ end }} {{ with $logoSubtitle }}{{ . }}{{ end }} logo" width="52"
       height="52" />
     {{- end -}}
