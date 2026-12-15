@@ -9,7 +9,9 @@
     "description": "34 DI and 34 matching Full Rig captures of a stock 2024 Mesa/Boogie 90s Dual Rectifier Reissue across Red Modern and Orange Vintage, Bold/Spongy, and Diode/Tube modes.",
     "capture_type": "DI + Full Rig",
     "models_count": 68,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/mesa-90s-dual-rectifier-reissue-full-nam-capture-pack",
     "t3k_url": "https://www.tone3000.com/tones/mesa-90s-dual-rectifier-ri-red-modern-full-rig-87866",
@@ -27,7 +29,9 @@
     "description": "2006 factory-modded VHT Deliverance 120 (FX loop, Less/More) with Sovtek 6550WE power tubes: 26 DI and 26 Full Rig captures through a 90s UK V30 4x12 and SM57.",
     "capture_type": "DI + Full Rig",
     "models_count": 52,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/vht-deliverance-120-full-nam-capture-pack",
     "t3k_url": "https://www.tone3000.com/madhatteramplab",
@@ -44,7 +48,9 @@
     "description": "Early 1992 Fender '65 Twin Reverb Reissue with NOS JAN PhilipsECG 7581A tubes and a 15\" JBL K130 speaker: 23 DI and 23 Full Rig captures.",
     "capture_type": "DI + Full Rig",
     "models_count": 46,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/fender-twin-reverb-1992-15-jbl-nam-pack",
     "t3k_url": "https://www.tone3000.com/tones/fender-twin-reverb-1992-15-jbl-k130-full-rig-106389",
@@ -61,7 +67,9 @@
     "description": "1994 UK 100W British tube head modified with a Friedman-style gain structure switch. Includes 39 calibrated A2 DI captures and a settings CSV.",
     "capture_type": "DI (Amp Head)",
     "models_count": 39,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/laney-gh100l-nam-models",
     "t3k_url": "https://www.tone3000.com/tones/laney-gh100l-di-74515",
@@ -78,7 +86,9 @@
     "description": "Handwired 5E3 build with a 3-way negative feedback switch (Normal, No Bypass Cap, Added NFB). Includes 17 calibrated A2 DI captures and a settings sheet.",
     "capture_type": "DI (Amp Head)",
     "models_count": 17,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/tweed-deluxe-5e3-nam-capture-pack",
     "t3k_url": "https://www.tone3000.com/tones/tweed-deluxe-5e3-full-rig-93424",
@@ -96,7 +106,9 @@
     "description": "Both the hand-wired Ibanez TS808HW and Ibanez TS9 NAM pedal packs together in one bundle for tightening amps or pushing clean rigs.",
     "capture_type": "Bundle",
     "models_count": null,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/tube-screamer-nam-bundle",
     "t3k_url": "",
@@ -114,7 +126,9 @@
     "description": "Four essential analog boost packs in one bundle: Boss SD-1, J.Rockett Archer Clean, Maxon OD808, and Maxon OD9.",
     "capture_type": "Bundle",
     "models_count": null,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/nam-boosts-bundle",
     "t3k_url": "",
@@ -131,7 +145,9 @@
     "description": "25 calibrated pedal-only captures covering Clean Boost and Mid Boost modes for stacking in front of any amp model.",
     "capture_type": "Pedal DI",
     "models_count": 25,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/suhr-koko-boost-nam-model-pack",
     "t3k_url": "https://www.tone3000.com/tones/suhr-koko-boost-110240",
@@ -148,7 +164,9 @@
     "description": "Hand-wired Ibanez TS808 Tube Screamer pedal-only captures spanning tight front-end boosts to classic midrange overdrive.",
     "capture_type": "Pedal DI",
     "models_count": null,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/ibanez-ts808hw-tube-screamer-nam-model-pack",
     "t3k_url": "https://www.tone3000.com/tones/ibanez-ts808hw-tube-screamer-106500",
@@ -165,7 +183,9 @@
     "description": "20 pedal-only Ibanez TS9 captures built for tightening high-gain amps or pushing clean and edge-of-breakup rigs.",
     "capture_type": "Pedal DI",
     "models_count": 20,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/ibanez-ts9-nam-model-pack",
     "t3k_url": "https://www.tone3000.com/tones/ibanez-ts9-tube-screamer-86314",
@@ -183,7 +203,9 @@
     "description": "20 transparent Bluesbreaker-style overdrive captures across both Blue (10) and Red (10) gain modes.",
     "capture_type": "Pedal DI",
     "models_count": 20,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/jhs-morning-glory-v4-nam-model-pack",
     "t3k_url": "https://www.tone3000.com/madhatteramplab",
@@ -200,7 +222,9 @@
     "description": "11 calibrated pedal-only captures inspired by the classic DOD 250 preamp and overdrive voice.",
     "capture_type": "Pedal DI",
     "models_count": 11,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/jhs-overdrive-preamp-nam-models",
     "t3k_url": "https://www.tone3000.com/tones/jhs-overdrive-preamp-76607",
@@ -217,7 +241,9 @@
     "description": "9 calibrated A2 pedal captures covering Bump and 100Hz boost/cut modes plus an included settings sheet.",
     "capture_type": "Pedal DI",
     "models_count": 9,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/mxr-custom-badass-modified-od-boost",
     "t3k_url": "https://www.tone3000.com/tones/mxr-m77-modified-od-boost-85244",
@@ -234,7 +260,9 @@
     "description": "Japanese-made Maxon OD808 dialed in as a classic clean boost, rendered across 6 NAM architectures.",
     "capture_type": "Pedal DI",
     "models_count": 6,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/maxon-od808-boost-nam-model",
     "t3k_url": "https://www.tone3000.com/tones/maxon-od808-boost-72243",
@@ -251,7 +279,9 @@
     "description": "Japanese-made JRC4558D true-bypass Maxon OD-9 dialed in as a tight, mix-ready clean boost.",
     "capture_type": "Pedal DI",
     "models_count": null,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/maxon-od9-boost-nam-model",
     "t3k_url": "https://www.tone3000.com/tones/maxon-od9-boost-74007",
@@ -268,7 +298,9 @@
     "description": "12 calibrated NAM captures across two classic mid-focused Boss SD-1 boost configurations.",
     "capture_type": "Pedal DI",
     "models_count": 12,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/boss-sd-1-boost-nam-models",
     "t3k_url": "https://www.tone3000.com/tones/boss-sd-1-boost-73457",
@@ -285,12 +317,33 @@
     "description": "18 calibrated clean boost captures for high-headroom level push and subtle tonal shaping.",
     "capture_type": "Pedal DI",
     "models_count": 18,
-    "formats": ["NAM"],
+    "formats": [
+      "NAM"
+    ],
     "sample_rate": "48 kHz",
     "shopify_url": "https://shop.madhatteramplab.com/products/j-rockett-archer-clean-boost",
     "t3k_url": "https://www.tone3000.com/tones/j-rockett-archer-clean-boost-73586",
     "status": "available",
     "image": "/img/packs/archer-clean-boost.jpg",
     "imageAlt": "J.Rockett Archer Clean Boost NAM models"
+  },
+  {
+    "id": "griffin-analog-chiron-overdrive-nam-model-pack",
+    "name": "Griffin Analog Chiron Overdrive NAM Model Pack",
+    "category": "pedal",
+    "price": 10,
+    "compare_at_price": null,
+    "description": "TODO: Add pack description for Griffin Analog Chiron Overdrive NAM Model Pack.",
+    "capture_type": "Pedal DI",
+    "models_count": null,
+    "formats": [
+      "NAM"
+    ],
+    "sample_rate": "48 kHz",
+    "shopify_url": "https://shop.madhatteramplab.com/products/griffin-analog-chiron-overdrive-nam-model-pack",
+    "t3k_url": "",
+    "status": "available",
+    "image": "/img/packs/griffin-analog-chiron-overdrive-nam-model-pack.jpg",
+    "imageAlt": "Griffin Analog Chiron Overdrive NAM Model Pack"
   }
 ]
