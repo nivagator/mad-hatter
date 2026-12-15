@@ -1,51 +1,135 @@
-<section class="pack-grid">
-  <h2>Available NAM packs</h2>
-  <div class="grid">
-    {{ range hugo.Data.nam_models }}
-    <article class="card">
-      {{ if .image }}
-      <div class="card-image">
-        <img src="{{ .image }}" alt="{{ with .imageAlt }}{{ . }}{{ else }}{{ .name }} pack image{{ end }}" loading="lazy" />
-      </div>
-        {{ if .amp_short }}
-        <small class="image-caption">{{ .amp_short }}</small>
-        {{ end }}
-      {{ end }}
+{{- $packs := where hugo.Data.nam_models "status" "ne" "hidden" -}}
+{{- $ampCount := len (where $packs "category" "amp") -}}
+{{- $bundleCount := len (where $packs "category" "bundle") -}}
+{{- $pedalCount := len (where $packs "category" "pedal") -}}
+{{- $totalCount := len $packs -}}
 
-      <h3>{{ .name }}</h3>
-      <p>{{ .description }}</p>
-
-      <ul>
-        {{ if .amp_group }}
-        <li><strong>Source amp:</strong> {{ .amp_group }}</li>
-        {{ end }}
-        {{ if .models_count }}
-        <li><strong>Models:</strong> {{ .models_count }}</li>
-        {{ end }}
-        {{ if .irs_count }}
-        <li><strong>IRs:</strong> {{ .irs_count }}</li>
-        {{ end }}
-        {{ if .formats }}
-        <li><strong>Formats:</strong> {{ delimit .formats ", " }}</li>
-        {{ end }}
-        {{ if .sample_rate }}
-        <li><strong>Sample rate:</strong> {{ .sample_rate }}</li>
-        {{ end }}
-        {{ if .ideal_use }}
-        <li><strong>Ideal for:</strong> {{ .ideal_use }}</li>
-        {{ end }}
-      </ul>
-
-      {{ if eq .status "coming-soon" }}
-      <a class="btn btn-secondary" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer">
-        Coming soon
-      </a>
-      {{ else }}
-      <a class="btn btn-secondary" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer">
-        View on Shopify
-      </a>
-      {{ end }}
-    </article>
-    {{ end }}
+<div class="pack-catalog">
+  <div class="pack-intro">
+    <span class="eyebrow">Shopify Store Catalog</span>
+    <p>Mix-ready Neural Amp Modeler (NAM) profiles captured from real tube amps and analog pedals in the Mad Hatter Amp Lab. Browse the full packs below, test free community samples on <a href="https://www.tone3000.com/madhatteramplab" target="_blank" rel="noopener noreferrer">TONE3000</a>, or visit the <a href="https://shop.madhatteramplab.com/" target="_blank" rel="noopener noreferrer">Shopify store</a> directly.</p>
   </div>
-</section>
+
+  <div class="pack-filters" role="toolbar" aria-label="Filter NAM model packs by category">
+    <div class="pack-filter-buttons">
+      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+        All Packs ({{ $totalCount }})
+      </button>
+      <button type="button" class="filter-btn" data-filter="amp" aria-pressed="false">
+        Amp Packs ({{ $ampCount }})
+      </button>
+      <button type="button" class="filter-btn" data-filter="bundle" aria-pressed="false">
+        Bundles ({{ $bundleCount }})
+      </button>
+      <button type="button" class="filter-btn" data-filter="pedal" aria-pressed="false">
+        Boosts &amp; Overdrives ({{ $pedalCount }})
+      </button>
+    </div>
+    <span class="pack-count" aria-live="polite">Showing {{ $totalCount }} of {{ $totalCount }} packs</span>
+  </div>
+
+  <div class="pack-grid">
+    <div class="grid">
+      {{- range $packs -}}
+      {{- $isSale := and .compare_at_price (gt .compare_at_price .price) -}}
+      <article class="card pack-card" data-category="{{ .category }}">
+        {{- if .image -}}
+        <a class="pack-card-media" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .name }} on Shopify">
+          <img src="{{ .image }}" alt="{{ with .imageAlt }}{{ . }}{{ else }}{{ .name }} pack image{{ end }}" width="800" height="800" loading="lazy" />
+          {{- if or .badge $isSale -}}
+          <div class="pack-badges">
+            {{- with .badge -}}
+            <span class="pack-badge">{{ . }}</span>
+            {{- end -}}
+            {{- if $isSale -}}
+            <span class="pack-badge pack-badge-sale">Sale</span>
+            {{- end -}}
+          </div>
+          {{- end -}}
+        </a>
+        {{- end -}}
+
+        <div class="pack-card-head">
+          <h3>{{ .name }}</h3>
+          {{- if .price -}}
+          <div class="pack-price">
+            <span>${{ .price }}</span>
+            {{- if $isSale -}}
+            <s class="pack-compare">${{ .compare_at_price }}</s>
+            {{- end -}}
+          </div>
+          {{- end -}}
+        </div>
+
+        <p class="pack-desc">{{ .description }}</p>
+
+        <div class="chip-row pack-specs">
+          {{- with .capture_type -}}
+          <span class="chip">{{ . }}</span>
+          {{- end -}}
+          {{- with .models_count -}}
+          <span class="chip">{{ . }} Models</span>
+          {{- end -}}
+          {{- with .sample_rate -}}
+          <span class="chip">{{ . }}</span>
+          {{- end -}}
+        </div>
+
+        <div class="pack-actions">
+          {{- if eq .status "coming-soon" -}}
+          <a class="btn btn-secondary" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer">
+            Coming Soon
+          </a>
+          {{- else -}}
+          <a class="btn btn-primary" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer">
+            Buy on Shopify
+          </a>
+          {{- end -}}
+          {{- with .t3k_url -}}
+          <a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            Free T3K Sample
+          </a>
+          {{- end -}}
+        </div>
+      </article>
+      {{- end -}}
+    </div>
+  </div>
+
+  <aside class="pack-footnote">
+    <p><strong>Analog-only capture workflow:</strong> Every NAM profile is captured in-house from Mad Hatter Amp Lab's own tube amps and analog pedals through a calibrated reamp chain—never amp sims or digital modelers.</p>
+    <p>Checkout and instant ZIP delivery are handled via Shopify (<a href="https://shop.madhatteramplab.com/" target="_blank" rel="noopener noreferrer">shop.madhatteramplab.com</a>). All digital sales are final.</p>
+  </aside>
+</div>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('.pack-filters [data-filter]');
+    const cards = document.querySelectorAll('.pack-grid [data-category]');
+    const countEl = document.querySelector('.pack-count');
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        const filter = btn.getAttribute('data-filter');
+        let visible = 0;
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.hidden = !match;
+          if (match) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' packs';
+        }
+      });
+    });
+  }());
+</script>

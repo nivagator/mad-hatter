@@ -1,0 +1,70 @@
+name: Sync Shopify Catalog
+
+on:
+  schedule:
+    # Monday 00:00 UTC = Sunday 6:00 PM CST / 7:00 PM CDT
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-shopify-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip beautifulsoup4 pillow
+
+      - name: Sync live Shopify catalog
+        run: python3 scripts/sync_shopify.py --sync
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Hugo
+        if: steps.diff.outputs.changed == 'true'
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+
+      - name: Verify Hugo build
+        if: steps.diff.outputs.changed == 'true'
+        run: hugo --destination /tmp/hugo-ci-check
+
+      - name: Create Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/sync-shopify-catalog
+          base: master
+          delete-branch: true
+          commit-message: 'chore: sync Shopify catalog to nam_models.json'
+          title: 'chore: sync Shopify catalog updates'
+          body: |
+            Automated sync from `https://shop.madhatteramplab.com/` via `scripts/sync_shopify.py --sync`.
+
+            ### Review checklist before merging
+            - [ ] Replace any new `TODO:` descriptions in `data/nam_models.json`
+            - [ ] Set `models_count`, `capture_type`, and `t3k_url` (leave `""` if not on TONE3000 yet)
+            - [ ] Adjust card ordering in `data/nam_models.json` if needed
+            - [ ] Merge PR to deploy updated catalog

@@ -5,9 +5,9 @@
 {{ partialCached "head/css.html" . }}
 <!-- {{ partialCached "head/js.html" . }}  -->
 
-<meta name="description" content="Mad Hatter Amp Lab builds mix-ready Neural Amp Modeler (NAM) captures and IRs from real tube amps and analog pedals, alongside tube amp service." />
-<meta property="og:title" content="Mad Hatter Amp Lab" />
-<meta property="og:description" content="Calibrated NAM captures and IRs from real tube amps and analog pedals, plus tube amp bench service." />
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}Mad Hatter Amp Lab builds mix-ready Neural Amp Modeler (NAM) captures and IRs from real tube amps and analog pedals, alongside tube amp service.{{ end }}" />
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}" />
+<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}Calibrated NAM captures and IRs from real tube amps and analog pedals, plus tube amp bench service.{{ end }}" />
 <meta property="og:image" content="https://madhatteramplab.com/img/mad-hatter01-transparent.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
