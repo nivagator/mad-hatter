@@ -1,18 +1,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+{{- $pageTitle := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}
+{{- $pageDesc := .Description | default "Mad Hatter Amp Lab builds mix-ready Neural Amp Modeler (NAM) captures and IRs from real tube amps and analog pedals, alongside tube amp service." -}}
+{{- $ogDesc := .Description | default "Calibrated NAM captures and IRs from real tube amps and analog pedals, plus tube amp bench service." -}}
+{{- $ogImage := "https://madhatteramplab.com/img/mad-hatter01-transparent.png" -}}
+<title>{{ $pageTitle }}</title>
+<link rel="canonical" href="{{ .Permalink }}" />
 
 {{ partialCached "head/css.html" . }}
 <!-- {{ partialCached "head/js.html" . }}  -->
 
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}Mad Hatter Amp Lab builds mix-ready Neural Amp Modeler (NAM) captures and IRs from real tube amps and analog pedals, alongside tube amp service.{{ end }}" />
-<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}" />
-<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}Calibrated NAM captures and IRs from real tube amps and analog pedals, plus tube amp bench service.{{ end }}" />
-<meta property="og:image" content="https://madhatteramplab.com/img/mad-hatter01-transparent.png" />
+<meta name="description" content="{{ $pageDesc }}" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:title" content="{{ $pageTitle }}" />
+<meta property="og:description" content="{{ $ogDesc }}" />
+<meta property="og:image" content="{{ $ogImage }}" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ $pageTitle }}" />
+<meta name="twitter:description" content="{{ $ogDesc }}" />
+<meta name="twitter:image" content="{{ $ogImage }}" />
+
+{{ partial "head/schema.html" . }}
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script defer data-domain="madhatteramplab.com" src="https://plausible.greerserver.com/js/script.file-downloads.hash.outbound-links.js"></script>
 <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
-
-
