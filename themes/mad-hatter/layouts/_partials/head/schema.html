@@ -1,0 +1,44 @@
+{{- if .IsHome -}}
+{{- $org := dict
+  "@context" "https://schema.org"
+  "@type" "Organization"
+  "name" site.Title
+  "url" site.BaseURL
+  "logo" "https://madhatteramplab.com/img/mad-hatter01-transparent.png"
+  "sameAs" (slice "https://shop.madhatteramplab.com" "https://www.tone3000.com/madhatteramplab" "https://www.youtube.com/@MadHatterAmpLab")
+-}}
+<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
+{{- else if eq .RelPermalink "/nam-models/" -}}
+{{- $items := slice -}}
+{{- $pos := 0 -}}
+{{- range hugo.Data.nam_models -}}
+  {{- if ne .status "hidden" -}}
+    {{- $pos = add $pos 1 -}}
+    {{- $offer := dict
+      "@type" "Offer"
+      "url" .shopify_url
+      "priceCurrency" "USD"
+      "price" .price
+      "availability" (cond (eq .status "available") "https://schema.org/InStock" "https://schema.org/PreOrder")
+    -}}
+    {{- $product := dict
+      "@type" "Product"
+      "name" .name
+      "description" .description
+      "image" (printf "%s%s" (strings.TrimRight "/" site.BaseURL) .image)
+      "brand" (dict "@type" "Brand" "name" site.Title)
+      "offers" $offer
+    -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "item" $product) -}}
+  {{- end -}}
+{{- end -}}
+{{- $list := dict
+  "@context" "https://schema.org"
+  "@type" "ItemList"
+  "name" "Mad Hatter Amp Lab NAM Model Packs"
+  "url" .Permalink
+  "numberOfItems" (len $items)
+  "itemListElement" $items
+-}}
+<script type="application/ld+json">{{ $list | jsonify | safeJS }}</script>
+{{- end -}}

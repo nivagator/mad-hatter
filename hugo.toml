@@ -2,3 +2,4 @@ baseURL = 'https://madhatteramplab.com/'
 locale = 'en-us'
 title = 'Mad Hatter Amp Lab'
 theme = "mad-hatter"
+enableRobotsTXT = true
