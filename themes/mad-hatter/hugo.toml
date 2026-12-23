@@ -8,48 +8,38 @@ title = 'Mad Hatter Amp Lab'
   image = "img/mad-hatter01-transparent.png"
   badge = "mad-hatter-badge2-transparent"
   mainlogo = "mad-hatter01-transparent"
-  tagline = "Analog tube amp service + digital tone"
+  tagline = "Calibrated NAM amp & pedal captures · Tube amp bench service"
 
 [menus]
   [[menus.main]]
+    name = 'NAM Packs'
+    url = '/nam-models/'
+    weight = 5
+
+  [[menus.main]]
     name = 'Shop'
     url = 'https://shop.madhatteramplab.com'
-    weight = 5
+    weight = 10
 
   [[menus.main]]
     name = 'TONE3000'
     url = 'https://www.tone3000.com/madhatteramplab'
-    weight = 8
+    weight = 15
 
   [[menus.main]]
     name = 'YouTube'
     url = 'https://www.youtube.com/@MadHatterAmpLab'
-    weight = 9
+    weight = 20
 
   [[menus.main]]
-    name = 'Digital'
-    url = '/#digital'
-    weight = 10
-
-  [[menus.main]]
-    name = 'Analog'
+    name = 'Amp Service'
     url = '/#analog'
-    weight = 15
-
-  [[menus.main]]
-    name = 'NAM Models'
-    url = '/nam-models/'
-    weight = 6
+    weight = 25
 
   [[menus.main]]
     name = 'Contact'
     url = '/#contact'
     weight = 30
-
-  # [[menus.main]]
-  #   name = 'Merch'
-  #   url = '#merch'
-  #   weight = 40
 
 [module]
   [module.hugoVersion]

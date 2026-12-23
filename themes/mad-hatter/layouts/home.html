@@ -1,32 +1,36 @@
 {{ define "main" }}
   {{ .Content }}
 
+  {{- $allPacks := where hugo.Data.nam_models "status" "ne" "hidden" -}}
+  {{- $featuredPacks := first 3 $allPacks -}}
+
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Tube amp service and digital models</span>
-        <h1>Real tube amps. Digital tone to match.</h1>
-        <p>Mad Hatter Amp Lab focuses on tube amp repair, mods, and service, then turns the best sounds into models and IRs for your digital rig.</p>
+        <span class="eyebrow">Neural Amp Modeler (NAM) Captures</span>
+        <h1>Real tube amps. Captured right.</h1>
+        <p>Calibrated NAM amp and pedal capture packs built from real tube heads, vintage speakers, and analog boosts—dialed in and maintained on our own amp bench.</p>
         <div class="hero-actions">
-          <a class="btn btn-secondary" href="#digital">Browse digital tones</a>
-          <a class="btn btn-primary" href="#contact">Book analog service</a>
+          <a class="btn btn-primary" href="/nam-models/">Browse NAM Packs ({{ len $allPacks }})</a>
+          <a class="btn btn-secondary" href="https://www.tone3000.com/madhatteramplab" target="_blank" rel="noopener noreferrer">Try Free on TONE3000</a>
+          <a class="btn btn-secondary" href="https://shop.madhatteramplab.com/" target="_blank" rel="noopener noreferrer">Shop Full Packs</a>
         </div>
         <div class="hero-points" aria-label="Highlights">
           <div>
-            <strong>All things amps</strong>
-            <span>Repair, diagnostics, bias checks, and general maintenance for tube heads and combos.</span>
+            <strong>Calibrated NAM</strong>
+            <span>Real tube amps and analog pedals captured through a calibrated reamp chain—never sims of sims.</span>
           </div>
           <div>
-            <strong>Player-minded</strong>
-            <span>Built for musicians who want reliable gear, honest recommendations, and usable results.</span>
+            <strong>Try before you buy</strong>
+            <span>Free community samples on TONE3000 so you can test the feel in your own rig first.</span>
           </div>
           <div>
-            <strong>Digital from the same ear</strong>
-            <span>NAM amp models and delay/reverb IRs voiced like real rigs, not demo presets.</span>
+            <strong>Real amp bench</strong>
+            <span>Every source amp is serviced, biased, and dialed in by hand—plus local amp service by appointment.</span>
           </div>
         </div>
       </div>
-  
+
       <aside class="hero-card" aria-label="Brand and intro panel">
         <div class="hero-logo-wrap">
           <img src="/img/mad-hatter01-transparent.png" data-theme-logo alt="Mad Hatter Amp Lab badge logo" width="760"
@@ -34,11 +38,81 @@
         </div>
         <div class="bench-note">
           <h2>Mad science<br/>sane results</h2>
-          <p>Mad Hatter Amp Lab mixes bench work with digital tools. Favorite amps from the collection and from the bench get dialed
-          in, tested, and captured. The same tones can live on a stage, in a DAW, or in a
-          practice rig.</p>
+          <p>Every capture starts with real hardware on our bench. Tube heads, cabinets, and analog boosts get dialed in,
+          calibrated, and captured so the same tones can live in your DAW, on a pedalboard, or in a live rig.</p>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section id="featured-packs">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Featured NAM Packs</span>
+          <h2 class="section-title">Mix-ready tube amp &amp; pedal captures</h2>
+        </div>
+      </div>
+
+      <div class="pack-grid">
+        <div class="grid">
+          {{- range $featuredPacks -}}
+          {{- $isSale := and .compare_at_price (gt .compare_at_price .price) -}}
+          <article class="card pack-card">
+            {{- if .image -}}
+            <a class="pack-card-media" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .name }} on Shopify">
+              <img src="{{ .image }}" alt="{{ with .imageAlt }}{{ . }}{{ else }}{{ .name }} pack image{{ end }}" width="800" height="800" loading="lazy" />
+              {{- if or .badge $isSale -}}
+              <div class="pack-badges">
+                {{- with .badge -}}
+                <span class="pack-badge">{{ . }}</span>
+                {{- end -}}
+                {{- if $isSale -}}
+                <span class="pack-badge pack-badge-sale">Sale</span>
+                {{- end -}}
+              </div>
+              {{- end -}}
+            </a>
+            {{- end -}}
+
+            <div class="pack-card-head">
+              <h3>{{ .name }}</h3>
+              {{- if .price -}}
+              <div class="pack-price">
+                <span>${{ .price }}</span>
+                {{- if $isSale -}}
+                <s class="pack-compare">${{ .compare_at_price }}</s>
+                {{- end -}}
+              </div>
+              {{- end -}}
+            </div>
+
+            <p class="pack-desc">{{ .description }}</p>
+
+            <div class="chip-row pack-specs">
+              {{- with .capture_type -}}
+              <span class="chip">{{ . }}</span>
+              {{- end -}}
+              {{- with .models_count -}}
+              <span class="chip">{{ . }} Models</span>
+              {{- end -}}
+            </div>
+
+            <div class="pack-actions">
+              <a class="btn btn-primary" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer">Buy on Shopify</a>
+              {{- with .t3k_url -}}
+              <a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">Free T3K Sample</a>
+              {{- end -}}
+            </div>
+          </article>
+          {{- end -}}
+        </div>
+      </div>
+
+      <div class="hero-actions" style="margin-top: var(--space-8); margin-bottom: 0;">
+        <a class="btn btn-primary" href="/nam-models/">View All {{ len $allPacks }} NAM Packs</a>
+        <a class="btn btn-secondary" href="https://www.youtube.com/@MadHatterAmpLab" target="_blank" rel="noopener noreferrer">Watch YouTube Demos</a>
+      </div>
     </div>
   </section>
 
@@ -46,62 +120,47 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Digital</span>
-          <h2 class="section-title">Amp models and impulse responses from real rigs</h2>
+          <span class="eyebrow">Capture Workflow</span>
+          <h2 class="section-title">Built from real rigs, calibrated for your DAW</h2>
         </div>
       </div>
-  
+
       <div class="services-grid">
         <article class="card">
-          <h3>Source amps</h3>
-          <p>Models built from favorite amps in the lab collection and on the bench, not random stock presets.</p>
+          <h3>Real source amps</h3>
+          <p>Models built from tube heads and cabinets we own, service, and dial in ourselves—never stock presets or captures of amp sims.</p>
         </article>
         <article class="card">
-          <h3>Neural Amp Models</h3>
-          <p>NAM captures of the best amps, set how players actually use them, with clearly labeled files and calibrated gain levels
-          so they drop into your existing setup without guesswork.</p>
-          <!-- <div class="chip-row">
-                <span class="chip">Diagnostics</span>
-                <span class="chip">Troubleshooting</span>
-                <span class="chip">Repair</span>
-              </div> -->
+          <h3>DI + Full Rig NAM packs</h3>
+          <p>Clearly labeled, calibrated captures with both amp-only DI models (for your favorite IRs) and mix-ready Full Rig captures so they drop into your setup without guesswork.</p>
         </article>
         <article class="card">
-          <h3>Delay and reverb IRs</h3>
-          <p>Impulse responses built around time-based effects chains. Load them into your IR-capable tools to get
-            consistent,
-            repeatable ambience and echoes without chasing a dozen plugins.</p>
+          <h3>Stackable pedal DI &amp; bundles</h3>
+          <p>Calibrated analog boost and overdrive pedal captures built to tighten high-gain amps or push clean rigs—available individually or in value bundles.</p>
         </article>
       </div>
-  
-      <div class="process" aria-label="Service process">
+
+      <div class="process" aria-label="Capture process">
         <div class="step">
           <span class="step-number">01</span>
-          <h3>Plan</h3>
-          <p>Get to know the amp and the rig, find the sweet spots, and lock in the settings that make it worth capturing.</p>
+          <h3>Dial in</h3>
+          <p>Service and verify the amp on the bench, find its sweet spots, and lock in the settings players actually use.</p>
         </div>
         <div class="step">
           <span class="step-number">02</span>
           <h3>Capture</h3>
-          <p>Record training tracks through a high-fidelity, calibrated re-amp chain.</p>
+          <p>Record training sweeps through a high-fidelity, calibrated reamp chain and reactive load.</p>
         </div>
         <div class="step">
           <span class="step-number">03</span>
-          <h3>Model</h3>
-          <p>Models are trained and checked in-house so the captures feel right and respond the way players expect.</p>
+          <h3>Train &amp; verify</h3>
+          <p>Train and A/B-check every model in-house so pick attack, sag, and gain response feel like the real rig.</p>
         </div>
         <div class="step">
           <span class="step-number">04</span>
           <h3>Play</h3>
-          <p>Load up your favorite plugin or pedal and take your tone with you.</p>
+          <p>Load into Neural Amp Modeler or your NAM-compatible hardware and take the tone straight into a mix or live rig.</p>
         </div>
-      </div>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/nam-models/">Browse NAM Packs</a>
-        <a class="btn btn-secondary" href="https://shop.madhatteramplab.com/" target="_blank" rel="noopener noreferrer">Shop Full Packs</a>
-        <a class="btn btn-secondary" href="https://www.tone3000.com/madhatteramplab" target="_blank" rel="noopener noreferrer">Free TONE3000 Captures</a>
-        <a class="btn btn-secondary" href="https://www.youtube.com/@MadHatterAmpLab" target="_blank" rel="noopener noreferrer">YouTube Demos</a>
       </div>
     </div>
   </section>
@@ -110,192 +169,86 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Analog</span>
-          <h2 class="section-title">Tube amp bench work</h2>
+          <span class="eyebrow">Local Bench Service</span>
+          <h2 class="section-title">Tube amp repair &amp; maintenance</h2>
         </div>
+        <p class="section-intro">While NAM capture packs are our primary focus, we still take on select local tube amp bench work by appointment.</p>
       </div>
-  
+
       <div class="services-grid">
         <article class="card">
           <h3>Tube amp repair</h3>
-          <p>Fault tracing, noisy amp troubleshooting, intermittent issues, dead channels, fuse failures, power section
-            concerns, and general diagnosis for tube heads and combos.</p>
-          <!-- <div class="chip-row">
-            <span class="chip">Diagnostics</span>
-            <span class="chip">Troubleshooting</span>
-            <span class="chip">Repair</span>
-          </div> -->
+          <p>Fault tracing, noisy amp troubleshooting, intermittent issues, dead channels, fuse failures, and power section diagnosis for tube heads and combos.</p>
         </article>
         <article class="card">
-          <h3>Amp service</h3>
-          <p>Routine maintenance, tube swaps, bias checks, inspection, cleanup, and service work aimed at
-            keeping amps stable, safe, and stage-ready.</p>
+          <h3>Maintenance &amp; bias</h3>
+          <p>Routine checkups, tube swaps, bias checks, inspection, and cleanup aimed at keeping amps stable, safe, and stage-ready.</p>
         </article>
         <article class="card">
           <h3>Mod consultation</h3>
-          <p>Ideas for sensible upgrades, maintenance planning, and realistic recommendations before money gets spent on
-            unnecessary parts or internet folklore.</p>
+          <p>Sensible upgrades, maintenance planning, and honest recommendations before money gets spent on unnecessary parts or internet folklore.</p>
         </article>
       </div>
-  
-      <div class="process" aria-label="Service process">
-        <div class="step">
-          <span class="step-number">01</span>
-          <h3>Reach out</h3>
-          <p>Tell us what the amp is doing, what it isn't, and what you need from it.</p>
-        </div>
-        <div class="step">
-          <span class="step-number">02</span>
-          <h3>Bench intake</h3>
-          <p>The gear gets inspected, documented, and evaluated before any real work starts.</p>
-        </div>
-        <div class="step">
-          <span class="step-number">03</span>
-          <h3>Work the problem</h3>
-          <p>Repairs and service stay focused on the actual problem, not on upselling every possible part change.</p>
-        </div>
-        <div class="step">
-          <span class="step-number">04</span>
-          <h3>Out the door</h3>
-          <p>The goal is stable, usable gear that comes back sounding right and behaving predictably.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <section id="work">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Work we've done</span>
-          <!-- <h2 class="section-title">Photos from the bench</h2> -->
-        </div>
-        <!-- <p class="section-intro">Bench work — fault traces, gut shots, wiring jobs, and gear that came in broken and left working.</p> -->
-      </div>
-  
-      <div class="gallery">
+
+      <div class="gallery" style="margin-top: var(--space-8);" aria-label="Selected bench work photos">
         <figure class="photo-card large">
           <img
-            src="img/bench-05.JPG"
-            alt="Open guitar amplifier chassis being repaired by hand" width="900" height="540" loading="lazy" />
+            src="/img/bench-05.JPG"
+            alt="Open guitar amplifier turret board and hand-wired components on the repair bench" width="900" height="540" loading="lazy" />
           <figcaption class="photo-overlay">
             <strong>Tube amp bench work</strong>
-            <div class="photo-caption">Fault diagnosis, component work, and the kind of problem-solving that takes longer than expected and ends exactly right.</div>
+            <div class="photo-caption">Fault diagnosis, component work, and careful troubleshooting done right the first time.</div>
           </figcaption>
         </figure>
         <figure class="photo-card large">
           <img
-            src="img/bench-08.jpg"
-            alt="Tube amplifier chassis on a repair workbench" width="1280" height="720" loading="lazy" />
+            src="/img/bench-08.jpg"
+            alt="Tube amplifier chassis internals during capacitor and resistor service" width="1280" height="720" loading="lazy" />
           <figcaption class="photo-overlay">
             <strong>Chassis and internals</strong>
-            <div class="photo-caption">Inside the box — cap jobs, resistor replacements, and the satisfying evidence of a clean rebuild.
-            </div>
+            <div class="photo-caption">Inside the box — cap jobs, resistor replacements, and clean rebuilds.</div>
           </figcaption>
         </figure>
         <figure class="photo-card large">
           <img
-            src="img/bench-13.jpg"
-            alt="Guitar electronics test bench with wiring components" width="2038" height="1528" loading="lazy" />
+            src="/img/bench-13.jpg"
+            alt="Guitar electronics wiring and shielding work on the test bench" width="2038" height="1528" loading="lazy" />
           <figcaption class="photo-overlay">
             <strong>Electronics work</strong>
-            <div class="photo-caption">Pickup installs, full rewires, shielding jobs, and control cavity work done neatly and done once.</div>
+            <div class="photo-caption">Pickup installs, rewires, shielding jobs, and control cavity work done neatly and done once.</div>
           </figcaption>
-        </figure>
-        <figure class="photo-card large">
-          <img src="img/bench-07.JPG"
-            alt="Audio and guitar electronics repair workbench" width="640" height="480" loading="lazy" />
-        </figure>
-        <figure class="photo-card large">
-          <img src="img/bench-03.JPG" alt="Audio and guitar electronics repair workbench" width="640" height="480"
-            loading="lazy" />
-        </figure>
-        <figure class="photo-card large">
-          <img src="img/bench-04.JPG" alt="Audio and guitar electronics repair workbench" width="640" height="480"
-            loading="lazy" />
-        </figure>
-        <figure class="photo-card large">
-          <img src="img/bench-09.jpg" alt="Audio and guitar electronics repair workbench" width="640" height="480"
-            loading="lazy" />
-        </figure>
-        <figure class="photo-card large">
-          <img src="img/bench-10.jpg" alt="Audio and guitar electronics repair workbench" width="640" height="480"
-            loading="lazy" />
-        </figure>
-        <figure class="photo-card large">
-          <img src="img/bench-11.jpg" alt="Audio and guitar electronics repair workbench" width="640" height="480"
-            loading="lazy" />
         </figure>
       </div>
     </div>
   </section>
-  
+
   <section id="contact">
     <div class="container">
       <div class="section-head">
         <div>
           <span class="eyebrow">Contact</span>
-          <!-- <h2 class="section-title">Start the conversation</h2> -->
+          <h2 class="section-title">Questions, capture requests, or bench inquiries</h2>
         </div>
-        <!-- <p class="section-intro">This section is built as a polished placeholder. Swap in your preferred email address,
-          Instagram handle, turnaround notes, and intake details when you are ready to take requests.</p> -->
       </div>
-  
+
       <div class="contact-grid">
         <article class="contact-panel">
-          <h3>Tell me about the gear.</h3>
-          <p>If it is an amp, include the model, the symptoms, and whether the issue is constant or intermittent. If it is
-            a guitar electronics or setup job, mention what you want changed and how the instrument is behaving now.</p>
+          <h3>Get in touch.</h3>
+          <p>Have a question about a NAM pack, want to request a specific amp or pedal capture, or need local tube amp service? Send a note—for bench inquiries, include the amp model, symptoms, and whether the issue is constant or intermittent.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="mailto:hello@madhatteramplab.com" target="_blank"
-              rel="noopener noreferrer">Email the shop</a>
-            <!-- <a class="btn btn-secondary" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram
-              placeholder</a> -->
+              rel="noopener noreferrer">Email Mad Hatter Amp Lab</a>
+            <a class="btn btn-secondary" href="/nam-models/">Browse NAM Packs</a>
           </div>
         </article>
         <aside class="contact-list">
           <ul>
             <li><span>Email</span><a href="mailto:hello@madhatteramplab.com">hello@madhatteramplab.com</a></li>
-            <li><span>Drop-off</span>By appointment. Reach out first and we'll set a time.</li>
-            <li><span>Turnaround</span>Depends on the job. You'll get an honest estimate before any work starts.
-            </li>
-            <!-- <li><span>Merch / updates</span>Use this area later for release notices, sticker drops, and bench update
-              posts.</li> -->
+            <li><span>NAM Packs</span>Instant ZIP delivery via <a href="https://shop.madhatteramplab.com/" target="_blank" rel="noopener noreferrer">shop.madhatteramplab.com</a>.</li>
+            <li><span>Local Bench</span>By appointment only. Reach out first for availability and an honest estimate.</li>
           </ul>
         </aside>
       </div>
     </div>
   </section>
-  
-  <!-- <section id="merch">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Merch</span>
-          <h2 class="section-title">Shop goods</h2>
-        </div>
-      </div>
-  
-      <div class="merch-grid">
-        <article class="merch-card">
-          <img src="/img/merch-shirt-good2-crop.png" alt="Mad Hatter Amp Lab shirt" width="900" height="540" loading="lazy" />
-          <span class="btn btn-secondary">Coming soon</span>
-        </article>
-        <article class="merch-card">
-          <img src="/img/merch-stickers1.png" alt="Mad Hatter Amp Lab stickers" loading="lazy" />
-          <span class="btn btn-secondary">Coming soon</span>
-        </article>
-        <article class="merch-card">
-          <img src="/img/merch-tumbler1.png" alt="Mad Hatter Amp Lab tumbler" loading="lazy" />
-          <span class="btn btn-secondary">Coming soon</span>
-        </article>
-      </div>
-    </div>
-  </section> -->
-  <!-- {{ range site.RegularPages }}
-    <section>
-      <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-      {{ .Summary }}
-    </section>
-  {{ end }} -->
 {{ end }}
