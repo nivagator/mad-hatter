@@ -110,6 +110,99 @@
     "imageAlt": "Tweed Deluxe 5E3 NAM capture pack"
   },
   {
+    "id": "high-gain-amp-nam-bundle",
+    "name": "High-Gain Amp NAM Bundle",
+    "category": "bundle",
+    "badge": "Bundle",
+    "price": 55,
+    "compare_at_price": null,
+    "description": "Three flagship high-gain tube amp packs in one bundle: Mesa 90s Dual Rectifier Reissue, VHT Deliverance 120, and Laney GH100L (159 calibrated NAM captures total).",
+    "capture_type": "Bundle",
+    "models_count": 159,
+    "includes": [
+      "mesa-90s-dual-rectifier",
+      "vht-deliverance-120",
+      "laney-gh100l"
+    ],
+    "formats": [
+      "NAM"
+    ],
+    "shopify_url": "https://shop.madhatteramplab.com/products/high-gain-amp-nam-bundle",
+    "t3k_url": "",
+    "t3k_embed_ids": [
+      "87866",
+      "112726",
+      "74515"
+    ],
+    "status": "available",
+    "image": "/img/packs/high-gain-amp-nam-bundle.jpg",
+    "imageAlt": "High-Gain Amp NAM Bundle"
+  },
+  {
+    "id": "high-gain-front-end-tightener-nam-bundle",
+    "name": "High-Gain Front-End Tightener NAM Bundle",
+    "category": "bundle",
+    "badge": "Bundle",
+    "price": 28,
+    "compare_at_price": null,
+    "description": "Five surgical front-end tighteners for metal and hard-rock amps: Suhr Koko Boost, Ibanez TS9, MXR Custom Badass Modified OD, Maxon OD808, and Boss SD-1.",
+    "capture_type": "Bundle",
+    "models_count": 72,
+    "includes": [
+      "suhr-koko-boost",
+      "ibanez-ts9",
+      "mxr-modified-od",
+      "maxon-od808",
+      "boss-sd1"
+    ],
+    "formats": [
+      "NAM"
+    ],
+    "shopify_url": "https://shop.madhatteramplab.com/products/high-gain-front-end-tightener-nam-bundle",
+    "t3k_url": "",
+    "t3k_embed_ids": [
+      "110240",
+      "86314",
+      "85244",
+      "72243",
+      "73457"
+    ],
+    "status": "available",
+    "image": "/img/packs/high-gain-front-end-tightener-nam-bundle.jpg",
+    "imageAlt": "High-Gain Front-End Tightener NAM Bundle"
+  },
+  {
+    "id": "transparent-boutique-overdrive-nam-bundle",
+    "name": "Transparent & Boutique Overdrive NAM Bundle",
+    "category": "bundle",
+    "badge": "Bundle",
+    "price": 22,
+    "compare_at_price": null,
+    "description": "Four touch-sensitive Klon, Bluesbreaker, and DOD 250-inspired pedal packs: Griffin Analog Chiron, JHS Morning Glory V4, JHS Overdrive Preamp, and J. Rockett Archer Clean.",
+    "capture_type": "Bundle",
+    "models_count": 73,
+    "includes": [
+      "griffin-analog-chiron-overdrive-nam-model-pack",
+      "jhs-morning-glory-v4",
+      "jhs-overdrive-preamp",
+      "archer-clean-boost"
+    ],
+    "formats": [
+      "NAM"
+    ],
+    "shopify_url": "https://shop.madhatteramplab.com/products/transparent-boutique-overdrive-nam-bundle",
+    "t3k_url": "",
+    "t3k_embed_ids": [
+      "123366",
+      "118334",
+      "76607",
+      "73586"
+    ],
+    "status": "available",
+    "image": "/img/packs/transparent-boutique-overdrive-nam-bundle.jpg",
+    "imageAlt": "Transparent & Boutique Overdrive NAM Bundle"
+  },
+  {
     "id": "tube-screamer-bundle",
     "name": "Tube Screamer NAM Bundle",
     "category": "bundle",
@@ -119,6 +212,12 @@
     "description": "Four classic Tube Screamer-family NAM pedal packs in one bundle: Ibanez TS808HW, Ibanez TS9, Maxon OD808, and Maxon OD9 for tightening amps or pushing clean rigs.",
     "capture_type": "Bundle",
     "models_count": 48,
+    "includes": [
+      "ibanez-ts808hw",
+      "ibanez-ts9",
+      "maxon-od808",
+      "maxon-od9"
+    ],
     "formats": [
       "NAM"
     ],
@@ -126,7 +225,9 @@
     "t3k_url": "",
     "t3k_embed_ids": [
       "106500",
-      "86314"
+      "86314",
+      "72243",
+      "74007"
     ],
     "status": "available",
     "image": "/img/packs/tube-screamer-bundle.jpg",
@@ -141,7 +242,13 @@
     "compare_at_price": 16,
     "description": "Four essential analog boost packs in one bundle: Boss SD-1, J.Rockett Archer Clean, Maxon OD808, and Maxon OD9.",
     "capture_type": "Bundle",
-    "models_count": 10,
+    "models_count": 38,
+    "includes": [
+      "boss-sd1",
+      "archer-clean-boost",
+      "maxon-od808",
+      "maxon-od9"
+    ],
     "formats": [
       "NAM"
     ],
