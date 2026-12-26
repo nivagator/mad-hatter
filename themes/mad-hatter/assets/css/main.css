@@ -906,6 +906,16 @@
   }
 
   /* TONE3000 Embedded Player & Preview Modal */
+  .btn-preview {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .btn-preview:hover,
+  .btn-preview:focus-visible {
+    background: var(--color-primary-highlight);
+  }
+
   .t3k-showcase {
     margin-top: var(--space-8);
     padding: var(--space-6);

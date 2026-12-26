@@ -114,7 +114,7 @@
               {{- if $toneIds -}}
               <button
                 type="button"
-                class="btn btn-secondary"
+                class="btn btn-secondary btn-preview"
                 data-t3k-open
                 data-t3k-tones="{{ $toneIds }}"
                 data-t3k-name="{{ .name }}"
@@ -123,7 +123,7 @@
                 data-t3k-url="{{ .t3k_url | default "https://www.tone3000.com/madhatteramplab" }}"
                 data-t3k-ref="mhal-home-card"
               >
-                Play Preview
+                &#9654; Play Preview
               </button>
               {{- else if .t3k_url -}}
               <a class="btn btn-secondary" href="{{ .t3k_url }}" target="_blank" rel="noopener noreferrer">Free T3K Sample</a>
