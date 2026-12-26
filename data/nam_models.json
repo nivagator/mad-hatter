@@ -225,7 +225,9 @@
     "t3k_url": "",
     "t3k_embed_ids": [
       "106500",
-      "86314"
+      "86314",
+      "72243",
+      "74007"
     ],
     "status": "available",
     "image": "/img/packs/tube-screamer-bundle.jpg",
@@ -240,7 +242,7 @@
     "compare_at_price": 16,
     "description": "Four essential analog boost packs in one bundle: Boss SD-1, J.Rockett Archer Clean, Maxon OD808, and Maxon OD9.",
     "capture_type": "Bundle",
-    "models_count": 10,
+    "models_count": 38,
     "includes": [
       "boss-sd1",
       "archer-clean-boost",
