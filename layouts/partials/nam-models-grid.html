@@ -85,8 +85,33 @@
             Buy on Shopify
           </a>
           {{- end -}}
-          {{- with .t3k_url -}}
-          <a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          {{- $toneIds := "" -}}
+          {{- with .t3k_embed_ids -}}
+            {{- $toneIds = delimit . "," -}}
+          {{- else -}}
+            {{- with .t3k_url -}}
+              {{- $matches := findRE "[0-9]+$" . -}}
+              {{- if gt (len $matches) 0 -}}
+                {{- $toneIds = index $matches 0 -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+          {{- if $toneIds -}}
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-t3k-open
+            data-t3k-tones="{{ $toneIds }}"
+            data-t3k-name="{{ .name }}"
+            data-t3k-meta="{{ with .capture_type }}{{ . }}{{ end }}{{ with .price }} · ${{ . }}{{ end }}"
+            data-t3k-buy="{{ .shopify_url }}"
+            data-t3k-url="{{ .t3k_url | default "https://www.tone3000.com/madhatteramplab" }}"
+            data-t3k-ref="mhal-catalog"
+          >
+            Play Preview
+          </button>
+          {{- else if .t3k_url -}}
+          <a class="btn btn-secondary" href="{{ .t3k_url }}" target="_blank" rel="noopener noreferrer">
             Free T3K Sample
           </a>
           {{- end -}}

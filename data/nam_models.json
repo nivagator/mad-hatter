@@ -124,6 +124,10 @@
     ],
     "shopify_url": "https://shop.madhatteramplab.com/products/tube-screamer-nam-bundle",
     "t3k_url": "",
+    "t3k_embed_ids": [
+      "106500",
+      "86314"
+    ],
     "status": "available",
     "image": "/img/packs/tube-screamer-bundle.jpg",
     "imageAlt": "Tube Screamer NAM Bundle"
@@ -143,6 +147,12 @@
     ],
     "shopify_url": "https://shop.madhatteramplab.com/products/nam-boosts-bundle",
     "t3k_url": "",
+    "t3k_embed_ids": [
+      "73457",
+      "73586",
+      "72243",
+      "74007"
+    ],
     "status": "available",
     "image": "/img/packs/nam-boosts-bundle.jpg",
     "imageAlt": "NAM Boosts Bundle"

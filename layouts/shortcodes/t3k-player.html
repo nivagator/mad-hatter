@@ -1,0 +1,6 @@
+{{ partial "t3k-player.html" (dict
+  "tones" (.Get "tones")
+  "layout" (.Get "layout" | default "full")
+  "ref" (.Get "ref" | default "mhal-post")
+  "title" (.Get "title" | default "TONE3000 embedded NAM player")
+) }}

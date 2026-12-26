@@ -14,117 +14,222 @@
   <footer class="site-footer">
     {{ partial "footer.html" . }}
   </footer>
+
+  {{ partial "t3k-preview-modal.html" . }}
+  <script async src="https://www.tone3000.com/embed.js"></script>
+
   <script>
     (function () {
-    const root = document.documentElement;
-    const toggles = document.querySelectorAll('[data-theme-toggle]');
+      const root = document.documentElement;
+      const toggles = document.querySelectorAll('[data-theme-toggle]');
       const logos = document.querySelectorAll('[data-theme-logo]');
       const badges = document.querySelectorAll('[data-theme-badge]');
       const menuToggle = document.querySelector('[data-menu-toggle]');
       const mobileMenu = document.getElementById('mobile-menu');
       const mobileLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
       const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-      
-      function updateLogos(theme) {
-      const logoSrc = theme === 'dark'
-      ? '/img/{{ .Site.Params.logo.mainlogo }}-dark.png'
-      : '/img/{{ .Site.Params.logo.mainlogo }}.png';
-      
-      logos.forEach((img) => {
-      img.src = logoSrc;
-      });
+
+      function buildT3kUrl(tones, layout, activeTheme, ref) {
+        const params = new URLSearchParams();
+        params.set('tones', tones);
+        params.set('layout', layout || 'full');
+        params.set('theme', activeTheme === 'dark' ? 'dark' : 'light');
+        if (ref) params.set('ref', ref);
+        return 'https://www.tone3000.com/embed/player?' + params.toString();
       }
-      
-      function updateBadges(theme) {
-      const badgeSrc = theme === 'dark'
-      ? '/img/{{ .Site.Params.logo.badge }}-dark.png'
-      : '/img/{{ .Site.Params.logo.badge }}.png';
-      
-      badges.forEach((img) => {
-      img.src = badgeSrc;
-      });
+
+      function updateT3kPlayers(activeTheme) {
+        document.querySelectorAll('iframe[data-t3k-player]').forEach((frame) => {
+          const tones = frame.getAttribute('data-t3k-tones');
+          if (!tones) return;
+          const layout = frame.getAttribute('data-t3k-layout') || 'full';
+          const ref = frame.getAttribute('data-t3k-ref') || 'mhal-site';
+          const nextSrc = buildT3kUrl(tones, layout, activeTheme, ref);
+          if (frame.getAttribute('src') !== nextSrc) {
+            frame.setAttribute('src', nextSrc);
+          }
+        });
       }
-      
-      function updateToggles(theme) {
-      toggles.forEach((toggle) => {
-      toggle.setAttribute(
-      'aria-label',
-      theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-      );
-      toggle.textContent = theme === 'dark' ? '☀︎' : '◐';
-      });
+
+      function updateLogos(activeTheme) {
+        const logoSrc = activeTheme === 'dark'
+          ? '/img/{{ .Site.Params.logo.mainlogo }}-dark.png'
+          : '/img/{{ .Site.Params.logo.mainlogo }}.png';
+        logos.forEach((img) => { img.src = logoSrc; });
       }
-      
+
+      function updateBadges(activeTheme) {
+        const badgeSrc = activeTheme === 'dark'
+          ? '/img/{{ .Site.Params.logo.badge }}-dark.png'
+          : '/img/{{ .Site.Params.logo.badge }}.png';
+        badges.forEach((img) => { img.src = badgeSrc; });
+      }
+
+      function updateToggles(activeTheme) {
+        toggles.forEach((toggle) => {
+          toggle.setAttribute(
+            'aria-label',
+            activeTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+          toggle.textContent = activeTheme === 'dark' ? '☀︎' : '◐';
+        });
+      }
+
+      function applyTheme(activeTheme) {
+        root.setAttribute('data-theme', activeTheme);
+        updateLogos(activeTheme);
+        updateBadges(activeTheme);
+        updateToggles(activeTheme);
+        updateT3kPlayers(activeTheme);
+      }
+
       function closeMenu() {
-      if (!menuToggle || !mobileMenu) return;
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open menu');
-      mobileMenu.hidden = true;
+        if (!menuToggle || !mobileMenu) return;
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+        mobileMenu.hidden = true;
       }
-      
+
       function openMenu() {
-      if (!menuToggle || !mobileMenu) return;
-      menuToggle.setAttribute('aria-expanded', 'true');
-      menuToggle.setAttribute('aria-label', 'Close menu');
-      mobileMenu.hidden = false;
+        if (!menuToggle || !mobileMenu) return;
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'Close menu');
+        mobileMenu.hidden = false;
       }
-      
+
       let userToggledTheme = false;
       let theme = systemDark.matches ? 'dark' : 'light';
-      
-      root.setAttribute('data-theme', theme);
-      updateLogos(theme);
-      updateBadges(theme);
-      updateToggles(theme);
+
+      applyTheme(theme);
       closeMenu();
-      
+
       toggles.forEach((toggle) => {
-      toggle.addEventListener('click', function () {
-      userToggledTheme = true;
-      theme = theme === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', theme);
-      updateLogos(theme);
-      updateBadges(theme);
-      updateToggles(theme);
+        toggle.addEventListener('click', function () {
+          userToggledTheme = true;
+          theme = theme === 'dark' ? 'light' : 'dark';
+          applyTheme(theme);
+        });
       });
-      });
-      
+
       systemDark.addEventListener('change', function (event) {
-      if (userToggledTheme) return;
-      theme = event.matches ? 'dark' : 'light';
-      root.setAttribute('data-theme', theme);
-      updateLogos(theme);
-      updateBadges(theme);
-      updateToggles(theme);
+        if (userToggledTheme) return;
+        theme = event.matches ? 'dark' : 'light';
+        applyTheme(theme);
       });
-      
+
       if (menuToggle && mobileMenu) {
-      menuToggle.addEventListener('click', function () {
-      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-      if (isOpen) {
-      closeMenu();
-      } else {
-      openMenu();
+        menuToggle.addEventListener('click', function () {
+          const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+          if (isOpen) { closeMenu(); } else { openMenu(); }
+        });
+
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            closeMenu();
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 980) { closeMenu(); }
+        });
       }
-      });
-      
-      mobileLinks.forEach((link) => {
-      link.addEventListener('click', closeMenu);
-      });
-      
-      document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-      closeMenu();
-      menuToggle.focus();
+
+      // TONE3000 Click-to-Preview Modal
+      const modal = document.getElementById('t3k-preview-modal');
+      const modalTitle = document.getElementById('t3k-modal-title');
+      const modalMeta = document.getElementById('t3k-modal-meta');
+      const modalMount = document.getElementById('t3k-modal-mount');
+      const modalBuy = document.getElementById('t3k-modal-buy');
+      const modalT3k = document.getElementById('t3k-modal-t3k');
+
+      function closePreviewModal() {
+        if (!modal) return;
+        if (modal.open) modal.close();
+        if (modalMount) modalMount.innerHTML = '';
       }
-      });
-      
-      window.addEventListener('resize', function () {
-      if (window.innerWidth > 980) {
-      closeMenu();
+
+      if (modal && modalMount) {
+        document.addEventListener('click', function (event) {
+          const trigger = event.target.closest('[data-t3k-open]');
+          if (!trigger) return;
+
+          const tones = trigger.getAttribute('data-t3k-tones') || '';
+          if (!tones) return;
+          const name = trigger.getAttribute('data-t3k-name') || 'NAM Tone Preview';
+          const meta = trigger.getAttribute('data-t3k-meta') || 'Live NAM Preview';
+          const buyUrl = trigger.getAttribute('data-t3k-buy') || 'https://shop.madhatteramplab.com/';
+          const t3kUrl = trigger.getAttribute('data-t3k-url') || 'https://www.tone3000.com/madhatteramplab';
+          const ref = trigger.getAttribute('data-t3k-ref') || 'mhal-catalog';
+
+          modalTitle.textContent = name;
+          modalMeta.textContent = meta;
+          modalBuy.href = buyUrl;
+          modalT3k.href = t3kUrl;
+
+          modalMount.innerHTML = '';
+          const iframe = document.createElement('iframe');
+          iframe.src = buildT3kUrl(tones, 'full', theme, ref);
+          iframe.setAttribute('data-t3k-player', '');
+          iframe.setAttribute('data-t3k-tones', tones);
+          iframe.setAttribute('data-t3k-layout', 'full');
+          iframe.setAttribute('data-t3k-ref', ref);
+          iframe.title = name + ' — TONE3000 player';
+          iframe.width = '100%';
+          iframe.height = '380';
+          iframe.style.border = '0';
+          iframe.style.display = 'block';
+          iframe.allow = 'autoplay; microphone; speaker-selection';
+          modalMount.appendChild(iframe);
+
+          if (typeof modal.showModal === 'function') {
+            modal.showModal();
+          } else {
+            modal.setAttribute('open', '');
+          }
+
+          if (typeof window.plausible === 'function') {
+            window.plausible('T3K Preview Open', { props: { pack: name, tones: tones, ref: ref } });
+          }
+        });
+
+        modal.querySelectorAll('[data-t3k-close]').forEach((btn) => {
+          btn.addEventListener('click', closePreviewModal);
+        });
+
+        modal.addEventListener('click', function (event) {
+          if (event.target === modal) closePreviewModal();
+        });
+
+        modal.addEventListener('close', function () {
+          modalMount.innerHTML = '';
+        });
       }
+
+      // Forward TONE3000 embed.js player events to Plausible Analytics
+      document.addEventListener('t3k:play', function (event) {
+        if (typeof window.plausible !== 'function') return;
+        const d = event.detail || {};
+        const ref = event.target && event.target.getAttribute ? (event.target.getAttribute('data-t3k-ref') || 'mhal-site') : 'mhal-site';
+        window.plausible('T3K Play', { props: { toneId: String(d.toneId || ''), mode: String(d.mode || 'demo'), ref: ref } });
       });
-      }
+
+      document.addEventListener('t3k:source_change', function (event) {
+        if (typeof window.plausible !== 'function') return;
+        const d = event.detail || {};
+        if (d.mode === 'live') {
+          window.plausible('T3K Live Mode', { props: { mode: 'live' } });
+        }
+      });
+
+      document.addEventListener('t3k:link_click', function (event) {
+        if (typeof window.plausible !== 'function') return;
+        const d = event.detail || {};
+        window.plausible('T3K Link Click', { props: { target: String(d.target || ''), toneId: String(d.toneId || '') } });
+      });
     }());
   </script>
 </body>
