@@ -301,6 +301,25 @@
     "imageAlt": "J. Rockett Archer Clean NAM models"
   },
   {
+    "id": "mxr-timmy-nam-model-pack",
+    "name": "MXR Timmy Overdrive",
+    "category": "pedal",
+    "badge": "New",
+    "price": 8,
+    "compare_at_price": null,
+    "description": "24 calibrated NAM captures of the MXR Custom Shop Timmy Overdrive across all three clipping modes (8 per position), from flat-EQ clean boosts to touch-sensitive crunch and saturated drive, with a full settings sheet.",
+    "capture_type": "Pedal DI",
+    "models_count": 24,
+    "formats": [
+      "NAM"
+    ],
+    "shopify_url": "https://shop.madhatteramplab.com/products/mxr-timmy-nam-model-pack",
+    "t3k_url": "",
+    "status": "available",
+    "image": "/img/packs/mxr-timmy-nam-model-pack.jpg",
+    "imageAlt": "MXR Timmy Overdrive NAM Model Pack"
+  },
+  {
     "id": "ibanez-ts808hw",
     "name": "Ibanez TS808HW Tube Screamer",
     "category": "pedal",
