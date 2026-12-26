@@ -1,0 +1,22 @@
+{{- $tones := .tones | default "" -}}
+{{- $layout := .layout | default "full" -}}
+{{- $ref := .ref | default "mhal-site" -}}
+{{- $title := .title | default "TONE3000 embedded NAM player" -}}
+{{- $height := cond (eq $layout "compact") "340" "380" -}}
+{{- if $tones -}}
+<div class="t3k-player-wrap">
+  <iframe
+    src="https://www.tone3000.com/embed/player?tones={{ $tones | urlquery }}&layout={{ $layout }}&theme=light&ref={{ $ref | urlquery }}"
+    data-t3k-player
+    data-t3k-tones="{{ $tones }}"
+    data-t3k-layout="{{ $layout }}"
+    data-t3k-ref="{{ $ref }}"
+    title="{{ $title }}"
+    width="100%"
+    height="{{ $height }}"
+    style="border: 0; display: block;"
+    allow="autoplay; microphone; speaker-selection"
+    loading="lazy"
+  ></iframe>
+</div>
+{{- end -}}

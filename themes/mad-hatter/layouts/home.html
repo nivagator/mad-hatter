@@ -100,13 +100,54 @@
 
             <div class="pack-actions">
               <a class="btn btn-primary" href="{{ .shopify_url }}" target="_blank" rel="noopener noreferrer">Buy on Shopify</a>
-              {{- with .t3k_url -}}
-              <a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">Free T3K Sample</a>
+              {{- $toneIds := "" -}}
+              {{- with .t3k_embed_ids -}}
+                {{- $toneIds = delimit . "," -}}
+              {{- else -}}
+                {{- with .t3k_url -}}
+                  {{- $matches := findRE "[0-9]+$" . -}}
+                  {{- if gt (len $matches) 0 -}}
+                    {{- $toneIds = index $matches 0 -}}
+                  {{- end -}}
+                {{- end -}}
+              {{- end -}}
+              {{- if $toneIds -}}
+              <button
+                type="button"
+                class="btn btn-secondary btn-preview"
+                data-t3k-open
+                data-t3k-tones="{{ $toneIds }}"
+                data-t3k-name="{{ .name }}"
+                data-t3k-meta="{{ with .capture_type }}{{ . }}{{ end }}{{ with .price }} · ${{ . }}{{ end }}"
+                data-t3k-buy="{{ .shopify_url }}"
+                data-t3k-url="{{ .t3k_url | default "https://www.tone3000.com/madhatteramplab" }}"
+                data-t3k-ref="mhal-home-card"
+              >
+                &#9654; Play Preview
+              </button>
+              {{- else if .t3k_url -}}
+              <a class="btn btn-secondary" href="{{ .t3k_url }}" target="_blank" rel="noopener noreferrer">Free T3K Sample</a>
               {{- end -}}
             </div>
           </article>
           {{- end -}}
         </div>
+      </div>
+
+      <div class="t3k-showcase" id="live-player">
+        <div class="t3k-showcase-head">
+          <div>
+            <span class="eyebrow">Interactive NAM Player</span>
+            <h3>Hear &amp; play our flagship captures live</h3>
+          </div>
+          <p>Audition studio samples right here, or click <strong>Plug in and play</strong> to connect your guitar and play through our real tube amp &amp; pedal captures in your browser—no downloads required.</p>
+        </div>
+        {{ partial "t3k-player.html" (dict
+          "tones" "87866,112726,106389,74515,93424,118334,123366,106500"
+          "layout" "full"
+          "ref" "mhal-home-playlist"
+          "title" "Mad Hatter Amp Lab flagship NAM captures player"
+        ) }}
       </div>
 
       <div class="hero-actions" style="margin-top: var(--space-8); margin-bottom: 0;">
