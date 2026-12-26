@@ -180,7 +180,7 @@
     "compare_at_price": null,
     "description": "Four touch-sensitive Klon, Bluesbreaker, and DOD 250-inspired pedal packs: Griffin Analog Chiron, JHS Morning Glory V4, JHS Overdrive Preamp, and J. Rockett Archer Clean.",
     "capture_type": "Bundle",
-    "models_count": 73,
+    "models_count": 82,
     "includes": [
       "griffin-analog-chiron-overdrive-nam-model-pack",
       "jhs-morning-glory-v4",
@@ -238,11 +238,11 @@
     "name": "NAM Boosts Bundle",
     "category": "bundle",
     "badge": "Bundle",
-    "price": 12,
-    "compare_at_price": 16,
-    "description": "Four essential analog boost packs in one bundle: Boss SD-1, J.Rockett Archer Clean, Maxon OD808, and Maxon OD9.",
+    "price": 15,
+    "compare_at_price": null,
+    "description": "Four essential analog boost packs in one bundle: Boss SD-1, J. Rockett Archer Clean, Maxon OD808, and Maxon OD9.",
     "capture_type": "Bundle",
-    "models_count": 38,
+    "models_count": 47,
     "includes": [
       "boss-sd1",
       "archer-clean-boost",
@@ -281,6 +281,24 @@
     "status": "available",
     "image": "/img/packs/suhr-koko-boost.jpg",
     "imageAlt": "Suhr Koko Boost NAM model pack"
+  },
+  {
+    "id": "archer-clean-boost",
+    "name": "J. Rockett Archer Clean",
+    "category": "pedal",
+    "price": 8,
+    "compare_at_price": null,
+    "description": "27 calibrated A2 captures of the 18V J. Rockett Archer Clean spanning unity buffer sweetener, transparent clean boosts, tight high-gain boosts, and pushed-Color solo drivers.",
+    "capture_type": "Pedal DI",
+    "models_count": 27,
+    "formats": [
+      "NAM"
+    ],
+    "shopify_url": "https://shop.madhatteramplab.com/products/j-rockett-archer-clean-boost",
+    "t3k_url": "https://www.tone3000.com/tones/j-rockett-archer-clean-boost-73586",
+    "status": "available",
+    "image": "/img/packs/archer-clean-boost.jpg",
+    "imageAlt": "J. Rockett Archer Clean NAM models"
   },
   {
     "id": "ibanez-ts808hw",
@@ -426,23 +444,5 @@
     "status": "available",
     "image": "/img/packs/boss-sd1.jpg",
     "imageAlt": "Boss SD-1 Boost NAM models"
-  },
-  {
-    "id": "archer-clean-boost",
-    "name": "J.Rockett Archer Clean Boost",
-    "category": "pedal",
-    "price": 4,
-    "compare_at_price": null,
-    "description": "18 calibrated clean boost captures for high-headroom level push and subtle tonal shaping.",
-    "capture_type": "Pedal DI",
-    "models_count": 18,
-    "formats": [
-      "NAM"
-    ],
-    "shopify_url": "https://shop.madhatteramplab.com/products/j-rockett-archer-clean-boost",
-    "t3k_url": "https://www.tone3000.com/tones/j-rockett-archer-clean-boost-73586",
-    "status": "available",
-    "image": "/img/packs/archer-clean-boost.jpg",
-    "imageAlt": "J.Rockett Archer Clean Boost NAM models"
   }
 ]
