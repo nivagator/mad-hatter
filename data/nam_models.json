@@ -320,6 +320,25 @@
     "imageAlt": "MXR Timmy Overdrive NAM Model Pack"
   },
   {
+    "id": "seymour-duncan-forza-nam-model-pack",
+    "name": "Seymour Duncan Forza Overdrive",
+    "category": "pedal",
+    "badge": "New",
+    "price": 8,
+    "compare_at_price": null,
+    "description": "24 calibrated NAM captures of the Seymour Duncan Forza Overdrive spanning flat-EQ clean boosts, active 3-band EQ tone-shaping boosts (90 Hz Bass, 750 Hz Mid, 2.1 kHz Treble), open edge-of-breakup, and saturated drive, with a full settings sheet.",
+    "capture_type": "Pedal DI",
+    "models_count": 24,
+    "formats": [
+      "NAM"
+    ],
+    "shopify_url": "https://shop.madhatteramplab.com/products/seymour-duncan-forza-nam-model-pack",
+    "t3k_url": "",
+    "status": "available",
+    "image": "/img/packs/seymour-duncan-forza-nam-model-pack.jpg",
+    "imageAlt": "Seymour Duncan Forza Overdrive NAM Model Pack"
+  },
+  {
     "id": "ibanez-ts808hw",
     "name": "Ibanez TS808HW Tube Screamer",
     "category": "pedal",
