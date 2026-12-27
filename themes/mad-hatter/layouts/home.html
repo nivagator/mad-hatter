@@ -94,7 +94,7 @@
               <span class="chip">{{ . }}</span>
               {{- end -}}
               {{- with .models_count -}}
-              <span class="chip">{{ . }} Models</span>
+              <span class="chip">{{ . }} {{ if eq . 1 }}Model{{ else }}Models{{ end }}</span>
               {{- end -}}
             </div>
 
