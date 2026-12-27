@@ -6,9 +6,9 @@
     "badge": "Flagship",
     "price": 25,
     "compare_at_price": null,
-    "description": "34 DI and 34 matching Full Rig captures of a stock 2024 Mesa/Boogie 90s Dual Rectifier Reissue across Red Modern and Orange Vintage, Bold/Spongy, and Diode/Tube modes.",
+    "description": "35 DI and 35 matching Full Rig captures of a stock 2024 Mesa/Boogie 90s Dual Rectifier Reissue across Red Modern and Orange Vintage, Bold/Spongy, and Diode/Tube modes.",
     "capture_type": "DI + Full Rig",
-    "models_count": 68,
+    "models_count": 70,
     "formats": [
       "NAM"
     ],
@@ -43,9 +43,9 @@
     "category": "amp",
     "price": 20,
     "compare_at_price": null,
-    "description": "Early 1992 Fender '65 Twin Reverb Reissue with NOS JAN PhilipsECG 7581A tubes and a 15\" JBL K130 speaker: 23 DI and 23 Full Rig captures.",
+    "description": "Early 1992 Fender '65 Twin Reverb Reissue with NOS JAN PhilipsECG 7581A tubes and a 15\" JBL K130 speaker: 14 DI and 14 Full Rig captures.",
     "capture_type": "DI + Full Rig",
-    "models_count": 46,
+    "models_count": 28,
     "formats": [
       "NAM"
     ],
@@ -61,9 +61,9 @@
     "category": "amp",
     "price": 20,
     "compare_at_price": 25,
-    "description": "1994 UK 100W British tube head modified with a Friedman-style gain structure switch. Includes 39 calibrated A2 DI captures and a settings CSV.",
+    "description": "1994 UK 100W British tube head modified with a Friedman-style gain structure switch. Includes 46 calibrated A2 DI captures (39 amp + 7 boosted) and a settings sheet.",
     "capture_type": "DI (Amp Head)",
-    "models_count": 39,
+    "models_count": 46,
     "formats": [
       "NAM"
     ],
@@ -74,32 +74,14 @@
     "imageAlt": "Laney GH100L NAM capture pack"
   },
   {
-    "id": "griffin-analog-chiron-overdrive-nam-model-pack",
-    "name": "Griffin Analog Chiron Overdrive NAM Model Pack",
-    "category": "pedal",
-    "price": 10,
-    "compare_at_price": null,
-    "description": "The Griffin Analog Chiron sticks to the classic Klon circuit and nails everything that makes that circuit special.",
-    "capture_type": "Pedal DI",
-    "models_count": 24,
-    "formats": [
-      "NAM"
-    ],
-    "shopify_url": "https://shop.madhatteramplab.com/products/griffin-analog-chiron-overdrive-nam-model-pack",
-    "t3k_url": "https://www.tone3000.com/tones/griffin-analog-chiron-overdrive-123366",
-    "status": "available",
-    "image": "/img/packs/griffin-analog-chiron-overdrive-nam-model-pack.jpg",
-    "imageAlt": "Griffin Analog Chiron Overdrive NAM Model Pack"
-  },
-  {
     "id": "tweed-deluxe-5e3",
     "name": "Tweed Deluxe 5E3",
     "category": "amp",
     "price": 18,
     "compare_at_price": 20,
-    "description": "Handwired 5E3 build with a 3-way negative feedback switch (Normal, No Bypass Cap, Added NFB). Includes 17 calibrated A2 DI captures and a settings sheet.",
-    "capture_type": "DI (Amp Head)",
-    "models_count": 17,
+    "description": "Handwired 5E3 build with a 3-way negative feedback switch (Normal, No Bypass Cap, Added NFB): 17 DI and 17 matching Full Rig captures plus a settings sheet.",
+    "capture_type": "DI + Full Rig",
+    "models_count": 34,
     "formats": [
       "NAM"
     ],
@@ -116,9 +98,9 @@
     "badge": "Bundle",
     "price": 55,
     "compare_at_price": null,
-    "description": "Three flagship high-gain tube amp packs in one bundle: Mesa 90s Dual Rectifier Reissue, VHT Deliverance 120, and Laney GH100L (159 calibrated NAM captures total).",
+    "description": "Three flagship high-gain tube amp packs in one bundle: Mesa 90s Dual Rectifier Reissue, VHT Deliverance 120, and Laney GH100L (168 calibrated NAM captures total).",
     "capture_type": "Bundle",
-    "models_count": 159,
+    "models_count": 168,
     "includes": [
       "mesa-90s-dual-rectifier",
       "vht-deliverance-120",
@@ -208,10 +190,10 @@
     "category": "bundle",
     "badge": "Bundle",
     "price": 18,
-    "compare_at_price": 26,
-    "description": "Four classic Tube Screamer-family NAM pedal packs in one bundle: Ibanez TS808HW, Ibanez TS9, Maxon OD808, and Maxon OD9 for tightening amps or pushing clean rigs.",
+    "compare_at_price": null,
+    "description": "Four classic Tube Screamer-family NAM pedal packs in one bundle (47 models): Ibanez TS808HW, Ibanez TS9, Maxon OD808, and Maxon OD9 for tightening amps or pushing clean rigs.",
     "capture_type": "Bundle",
-    "models_count": 48,
+    "models_count": 47,
     "includes": [
       "ibanez-ts808hw",
       "ibanez-ts9",
@@ -240,9 +222,9 @@
     "badge": "Bundle",
     "price": 15,
     "compare_at_price": null,
-    "description": "Four essential analog boost packs in one bundle: Boss SD-1, J. Rockett Archer Clean, Maxon OD808, and Maxon OD9.",
+    "description": "Four essential analog boost packs in one bundle (46 models): Boss SD-1, J. Rockett Archer Clean, Maxon OD808, and Maxon OD9.",
     "capture_type": "Bundle",
-    "models_count": 47,
+    "models_count": 46,
     "includes": [
       "boss-sd1",
       "archer-clean-boost",
@@ -283,22 +265,22 @@
     "imageAlt": "Suhr Koko Boost NAM model pack"
   },
   {
-    "id": "archer-clean-boost",
-    "name": "J. Rockett Archer Clean",
+    "id": "griffin-analog-chiron-overdrive-nam-model-pack",
+    "name": "Griffin Analog Chiron Overdrive",
     "category": "pedal",
-    "price": 8,
+    "price": 10,
     "compare_at_price": null,
-    "description": "27 calibrated A2 captures of the 18V J. Rockett Archer Clean spanning unity buffer sweetener, transparent clean boosts, tight high-gain boosts, and pushed-Color solo drivers.",
+    "description": "24 calibrated NAM captures of the 3-knob Griffin Analog Chiron Klon circuit spanning unity buffer sweetener, high-headroom clean boosts, tight amp pushing, and vocal germanium overdrive, with a settings sheet.",
     "capture_type": "Pedal DI",
-    "models_count": 27,
+    "models_count": 24,
     "formats": [
       "NAM"
     ],
-    "shopify_url": "https://shop.madhatteramplab.com/products/j-rockett-archer-clean-boost",
-    "t3k_url": "https://www.tone3000.com/tones/j-rockett-archer-clean-boost-73586",
+    "shopify_url": "https://shop.madhatteramplab.com/products/griffin-analog-chiron-overdrive-nam-model-pack",
+    "t3k_url": "https://www.tone3000.com/tones/griffin-analog-chiron-overdrive-123366",
     "status": "available",
-    "image": "/img/packs/archer-clean-boost.jpg",
-    "imageAlt": "J. Rockett Archer Clean NAM models"
+    "image": "/img/packs/griffin-analog-chiron-overdrive-nam-model-pack.jpg",
+    "imageAlt": "Griffin Analog Chiron Overdrive NAM model pack"
   },
   {
     "id": "mxr-timmy-nam-model-pack",
@@ -337,6 +319,25 @@
     "status": "available",
     "image": "/img/packs/seymour-duncan-forza-nam-model-pack.jpg",
     "imageAlt": "Seymour Duncan Forza Overdrive NAM Model Pack"
+  },
+  {
+    "id": "archer-clean-boost",
+    "name": "J. Rockett Archer Clean",
+    "category": "pedal",
+    "badge": "Updated",
+    "price": 8,
+    "compare_at_price": null,
+    "description": "27 calibrated A2 captures of the 18V J. Rockett Archer Clean spanning unity buffer sweetener, transparent clean boosts, tight high-gain boosts, and pushed-Color solo drivers.",
+    "capture_type": "Pedal DI",
+    "models_count": 27,
+    "formats": [
+      "NAM"
+    ],
+    "shopify_url": "https://shop.madhatteramplab.com/products/j-rockett-archer-clean-boost",
+    "t3k_url": "https://www.tone3000.com/tones/j-rockett-archer-clean-boost-73586",
+    "status": "available",
+    "image": "/img/packs/archer-clean-boost.jpg",
+    "imageAlt": "J. Rockett Archer Clean NAM models"
   },
   {
     "id": "ibanez-ts808hw",
@@ -378,7 +379,6 @@
     "id": "jhs-morning-glory-v4",
     "name": "JHS Morning Glory V4",
     "category": "pedal",
-    "badge": "New",
     "price": 8,
     "compare_at_price": null,
     "description": "20 transparent Bluesbreaker-style overdrive captures across both Blue (10) and Red (10) gain modes.",
@@ -448,24 +448,6 @@
     "imageAlt": "Maxon OD808 Boost NAM models"
   },
   {
-    "id": "maxon-od9",
-    "name": "Maxon OD9 Boost",
-    "category": "pedal",
-    "price": 1,
-    "compare_at_price": 4,
-    "description": "Japanese-made JRC4558D true-bypass Maxon OD-9 dialed in as a tight, mix-ready clean boost.",
-    "capture_type": "Pedal DI",
-    "models_count": 2,
-    "formats": [
-      "NAM"
-    ],
-    "shopify_url": "https://shop.madhatteramplab.com/products/maxon-od9-boost-nam-model",
-    "t3k_url": "https://www.tone3000.com/tones/maxon-od9-boost-74007",
-    "status": "available",
-    "image": "/img/packs/maxon-od9.jpg",
-    "imageAlt": "Maxon OD9 Boost NAM models"
-  },
-  {
     "id": "boss-sd1",
     "name": "Boss SD-1 Boost",
     "category": "pedal",
@@ -482,5 +464,23 @@
     "status": "available",
     "image": "/img/packs/boss-sd1.jpg",
     "imageAlt": "Boss SD-1 Boost NAM models"
+  },
+  {
+    "id": "maxon-od9",
+    "name": "Maxon OD9 Boost",
+    "category": "pedal",
+    "price": 1,
+    "compare_at_price": 4,
+    "description": "Japanese-made JRC4558D true-bypass Maxon OD-9 dialed in as a tight, mix-ready clean boost (1 calibrated NAM capture).",
+    "capture_type": "Pedal DI",
+    "models_count": 1,
+    "formats": [
+      "NAM"
+    ],
+    "shopify_url": "https://shop.madhatteramplab.com/products/maxon-od9-boost-nam-model",
+    "t3k_url": "https://www.tone3000.com/tones/maxon-od9-boost-74007",
+    "status": "available",
+    "image": "/img/packs/maxon-od9.jpg",
+    "imageAlt": "Maxon OD9 Boost NAM models"
   }
 ]
