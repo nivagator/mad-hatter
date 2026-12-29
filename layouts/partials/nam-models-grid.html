@@ -134,27 +134,79 @@
     const countEl = document.querySelector('.pack-count');
     if (!buttons.length || !cards.length) return;
 
+    const filterAliases = {
+      all: 'all',
+      amp: 'amp',
+      amps: 'amp',
+      'amp-packs': 'amp',
+      bundle: 'bundle',
+      bundles: 'bundle',
+      pedal: 'pedal',
+      pedals: 'pedal',
+      boost: 'pedal',
+      boosts: 'pedal',
+      ods: 'pedal',
+      overdrives: 'pedal'
+    };
+
+    function normalizeFilter(raw) {
+      if (!raw) return null;
+      return filterAliases[String(raw).trim().toLowerCase()] || null;
+    }
+
+    function applyFilter(rawFilter, updateUrl) {
+      const filter = normalizeFilter(rawFilter) || 'all';
+      const targetBtn = Array.from(buttons).find((b) => b.getAttribute('data-filter') === filter) || buttons[0];
+      let visible = 0;
+
+      buttons.forEach((b) => {
+        const active = b === targetBtn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' packs';
+      }
+
+      if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+        const url = new URL(window.location.href);
+        if (filter === 'all') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', filter);
+        }
+        url.searchParams.delete('filter');
+        if (normalizeFilter(url.hash.replace(/^#/, ''))) {
+          url.hash = '';
+        }
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    }
+
     buttons.forEach((btn) => {
       btn.addEventListener('click', function () {
-        const filter = btn.getAttribute('data-filter');
-        let visible = 0;
-
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-
-        cards.forEach((card) => {
-          const match = filter === 'all' || card.getAttribute('data-category') === filter;
-          card.hidden = !match;
-          if (match) visible += 1;
-        });
-
-        if (countEl) {
-          countEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' packs';
-        }
+        applyFilter(btn.getAttribute('data-filter'), true);
       });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = normalizeFilter(params.get('category') || params.get('filter') || window.location.hash.replace(/^#/, ''));
+    if (initial) {
+      applyFilter(initial, false);
+    }
+
+    window.addEventListener('hashchange', function () {
+      const hashFilter = normalizeFilter(window.location.hash.replace(/^#/, ''));
+      if (hashFilter) {
+        applyFilter(hashFilter, false);
+      }
     });
   }());
 </script>
